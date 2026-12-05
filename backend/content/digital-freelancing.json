@@ -1,0 +1,457 @@
+{
+ "course": "Digital Freelancing",
+ "modules": [
+  {
+   "title": "Freelancing foundations",
+   "summary": "What freelancing is, how to choose your service, where clients are, how to get paid safely and how to manage your time.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What freelancing is",
+     "notes": "## Working for yourself\nA freelancer is self-employed and sells a skill to different clients instead of working for one employer. Work can be done from home using a phone or computer.\n\n## Common online services\nWriting, graphic design, data entry, transcription, translation, social media management, virtual assistance, customer support and simple web work.\n\n## Gigs and regular clients\nA **gig** is one piece of work. A **regular client** gives you repeat work. Most freelancers want a mix of both.\n\n## Good things and hard things\nGood: you choose your hours, you can work from home, and you can grow slowly. Hard: income can change from month to month, you must find your own clients, and you manage your own time and money.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What is a gig?",
+       "options": [
+        "One piece of work for a client",
+        "A type of computer",
+        "A monthly salary"
+       ],
+       "answer": 0,
+       "explain": "A gig is a single job."
+      },
+      {
+       "type": "practice",
+       "task": "List three services you could offer online and one reason a client would pay for each.",
+       "model_answer": "For example typing documents (saves the client time), designing posters (the client needs a professional look), managing a WhatsApp business page (frees the owner to sell)."
+      }
+     ]
+    },
+    {
+     "title": "Your skills and your service",
+     "notes": "## List what you can do\nWrite down your skills, your education, what you enjoy and what people often ask you to help with.\n\n## Turn skills into a service\nA skill is something you can do. A **service** is a clear result a client buys, for example 'I will type your 10-page handwritten notes into a clean Word document within 2 days.'\n\n## Choose a niche\nA niche is a small group you serve well, such as 'small shops that need weekly social media posts'. A clear niche is easier to explain and easier to sell.\n\n## Check demand\nLook at what clients ask for on job platforms and in local groups. Choose something people already pay for.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which is a clear service?",
+       "options": [
+        "I do computer things",
+        "I will type your notes into a clean document in 2 days",
+        "I am hardworking"
+       ],
+       "answer": 1,
+       "explain": "A service states the result and the time."
+      },
+      {
+       "type": "practice",
+       "task": "Write one service you could sell, who it is for and how long it takes.",
+       "model_answer": "A good answer names the result, the client group and a delivery time, for example 'Weekly Facebook posts for small salons, 5 posts every Monday'."
+      }
+     ]
+    },
+    {
+     "title": "Where clients are",
+     "notes": "## Online platforms\nFreelance marketplaces connect clients with freelancers. They usually charge a fee and have their own rules, so read them before you start.\n\n## Social networks\nLinkedIn, Facebook groups and WhatsApp communities are places where people ask for help. Be helpful there before you promote yourself.\n\n## Local businesses\nSmall shops, schools and churches near you often need simple digital help and prefer someone they can meet or call.\n\n## Referrals\nA happy client telling a friend is the best advertising. Always ask: 'Do you know anyone else who needs this?'\n\n## A weekly habit\nSpend a fixed time each week finding clients: send five polite messages or proposals.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What is a good way to get more clients?",
+       "options": [
+        "Ask happy clients for referrals",
+        "Wait without telling anyone",
+        "Copy other people's work"
+       ],
+       "answer": 0,
+       "explain": "Referrals are trusted and free."
+      },
+      {
+       "type": "practice",
+       "task": "Plan your first week of finding clients: where you will look and how many messages you will send.",
+       "model_answer": "For example join two relevant Facebook groups, tell ten people you know what you offer, and send five proposals."
+      }
+     ]
+    },
+    {
+     "title": "Getting paid safely",
+     "notes": "## Agree before you start\nWrite down what you will do, when, and the price. A short message that the client confirms is better than nothing.\n\n## Ways to be paid\nMobile money such as M-Pesa, bank transfers and platform payments are common. Choose methods that leave a record.\n\n## Big jobs\nFor larger jobs ask for part of the money first and the rest on delivery, or be paid in stages.\n\n## Invoices\nAn invoice lists the work, the price, the date and how to pay. Keep a copy.\n\n## Scam warning signs\n- You are asked to pay money to get a job.\n- A client sends a payment bigger than agreed and asks you to return the difference.\n- The client wants to move to a strange website to pay.\n- The offer sounds too good to be true.\nIf anything feels wrong, stop and ask someone you trust.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which is a scam warning sign?",
+       "options": [
+        "A client confirms the price in writing",
+        "A client asks you to pay money to get the job",
+        "A client pays by M-Pesa after delivery"
+       ],
+       "answer": 1,
+       "explain": "Real employers do not ask you to pay to be hired."
+      },
+      {
+       "type": "practice",
+       "task": "Write a short message confirming the work, price and delivery date for a job.",
+       "model_answer": "A good message states the work, the amount, the deadline and the payment method, and asks the client to reply 'agreed'."
+      }
+     ]
+    },
+    {
+     "title": "Time, routine and wellbeing",
+     "notes": "## A weekly plan\nDecide your working hours. Put client deadlines on a calendar with a reminder two days before.\n\n## Protect your energy\nWork in short blocks with breaks. If you have a condition that tires you or changes day to day, plan your hardest work for your best hours and leave room for rest.\n\n## Your workspace\nChoose a place that is comfortable and where you can reach what you need. Adjust screen size, text size and sound so work is easy on your body.\n\n## Saying no\nDo not accept more work than you can finish well. A polite 'I cannot do that by Friday, but I can by Tuesday' is fine.\n\n## Look after money too\nPut some of every payment aside for slow weeks.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What is a good response when you cannot meet a deadline?",
+       "options": [
+        "Say nothing",
+        "Tell the client early and suggest a new date",
+        "Disappear"
+       ],
+       "answer": 1,
+       "explain": "Early honest communication keeps clients."
+      },
+      {
+       "type": "practice",
+       "task": "Write your weekly plan: working hours, break times and one rule that protects your energy.",
+       "model_answer": "For example work 9 to 12 and 2 to 4, take a ten-minute break each hour, and do not accept new work after 6 pm."
+      }
+     ]
+    }
+   ],
+   "exam": [
+    {
+     "q": "What is a freelancer?",
+     "options": [
+      "Someone who sells a skill to different clients",
+      "Someone employed by one company only",
+      "Someone who never works"
+     ],
+     "answer": 0,
+     "explain": "Freelancers are self-employed."
+    },
+    {
+     "q": "Which is a clear service?",
+     "options": [
+      "I do design",
+      "I will design 3 social media posts for your shop in 2 days",
+      "I am good at computers"
+     ],
+     "answer": 1,
+     "explain": "A service states what, for whom and when."
+    },
+    {
+     "q": "What is a niche?",
+     "options": [
+      "A small group you serve well",
+      "A type of laptop",
+      "A payment method"
+     ],
+     "answer": 0,
+     "explain": "A niche makes you easier to understand and to hire."
+    },
+    {
+     "q": "Why ask clients for referrals?",
+     "options": [
+      "Happy clients bring trusted new clients",
+      "It is required by law",
+      "It lowers your prices"
+     ],
+     "answer": 0,
+     "explain": "Referrals are the best advertising."
+    },
+    {
+     "q": "What should you agree before starting a job?",
+     "options": [
+      "The work, the price and the deadline",
+      "Nothing",
+      "Only the colour"
+     ],
+     "answer": 0,
+     "explain": "A written agreement avoids arguments."
+    },
+    {
+     "q": "What is a warning sign of an overpayment scam?",
+     "options": [
+      "A client pays more than agreed and asks you to send back the difference",
+      "A client pays the exact price",
+      "A client uses M-Pesa"
+     ],
+     "answer": 0,
+     "explain": "Overpayment scams rely on the original payment later failing."
+    },
+    {
+     "q": "What does an invoice contain?",
+     "options": [
+      "The work, the price, the date and how to pay",
+      "Only your name",
+      "A picture"
+     ],
+     "answer": 0,
+     "explain": "An invoice is a clear record of what is owed."
+    },
+    {
+     "q": "What is a healthy way to handle too much work?",
+     "options": [
+      "Say yes to everything",
+      "Politely say what you can do and by when",
+      "Work through the night"
+     ],
+     "answer": 1,
+     "explain": "Honest limits protect quality and health."
+    }
+   ]
+  },
+  {
+   "title": "Choosing a niche and services",
+   "summary": "Deciding what to sell.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Skills audit"
+    },
+    {
+     "title": "Market demand"
+    },
+    {
+     "title": "Niche selection"
+    },
+    {
+     "title": "Service packages"
+    },
+    {
+     "title": "Testing your offer"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Profile and portfolio",
+   "summary": "Presenting yourself.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Writing a profile"
+    },
+    {
+     "title": "Photos and samples"
+    },
+    {
+     "title": "Case studies"
+    },
+    {
+     "title": "Reviews and testimonials"
+    },
+    {
+     "title": "Updating"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Proposals and winning clients",
+   "summary": "Writing messages that win work.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Reading a job post"
+    },
+    {
+     "title": "Proposal structure"
+    },
+    {
+     "title": "Questions to ask"
+    },
+    {
+     "title": "Following up"
+    },
+    {
+     "title": "Handling no"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Pricing, contracts and invoicing",
+   "summary": "Money and agreements.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Hourly and project pricing"
+    },
+    {
+     "title": "Quotes"
+    },
+    {
+     "title": "Simple contracts"
+    },
+    {
+     "title": "Invoices"
+    },
+    {
+     "title": "Late payment"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Communication and project management",
+   "summary": "Working smoothly with clients.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Setting expectations"
+    },
+    {
+     "title": "Updates"
+    },
+    {
+     "title": "Tools for tasks"
+    },
+    {
+     "title": "Meetings and calls"
+    },
+    {
+     "title": "Time zones"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Delivering quality and handling feedback",
+   "summary": "Finishing well.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Checking your work"
+    },
+    {
+     "title": "Revisions"
+    },
+    {
+     "title": "Hard feedback"
+    },
+    {
+     "title": "Saying no"
+    },
+    {
+     "title": "Case closed"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Payments, tax and money",
+   "summary": "Managing earnings.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Receiving money"
+    },
+    {
+     "title": "Records"
+    },
+    {
+     "title": "Tax basics in Kenya"
+    },
+    {
+     "title": "Saving and budgeting"
+    },
+    {
+     "title": "Separating business money"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Growing: repeat clients and referrals",
+   "summary": "Building steady work.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Repeat clients"
+    },
+    {
+     "title": "Asking for reviews"
+    },
+    {
+     "title": "Referral habits"
+    },
+    {
+     "title": "Raising prices"
+    },
+    {
+     "title": "Team and outsourcing"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Tools for freelancers",
+   "summary": "Free and low-cost tools.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Google Workspace"
+    },
+    {
+     "title": "Time tracking"
+    },
+    {
+     "title": "Project boards"
+    },
+    {
+     "title": "Design and writing tools"
+    },
+    {
+     "title": "Accessibility tools"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Staying safe: scams and privacy",
+   "summary": "Protecting yourself.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Common scams"
+    },
+    {
+     "title": "Safe payments"
+    },
+    {
+     "title": "Privacy of client data"
+    },
+    {
+     "title": "Contracts and evidence"
+    },
+    {
+     "title": "Reporting"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Remote work wellbeing and accessibility",
+   "summary": "Working in a way that suits you.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Routines"
+    },
+    {
+     "title": "Energy and rest"
+    },
+    {
+     "title": "Accessible workspace"
+    },
+    {
+     "title": "Asking for adjustments"
+    },
+    {
+     "title": "Community and support"
+    }
+   ],
+   "exam": []
+  }
+ ]
+}

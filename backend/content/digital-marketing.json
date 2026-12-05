@@ -1,0 +1,457 @@
+{
+ "course": "Digital Marketing",
+ "modules": [
+  {
+   "title": "Marketing foundations",
+   "summary": "What marketing is, who your customers are, how to make a clear offer, how to set goals, and how to market honestly.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What marketing is",
+     "notes": "## Marketing in plain words\nMarketing is everything you do to help the right people find out about what you offer and decide to buy it. It is not only adverts.\n\n## The 4 Ps\n- **Product:** what you sell, a thing or a service.\n- **Price:** what customers pay.\n- **Place:** where and how customers can buy.\n- **Promotion:** how people hear about you.\n\n## Digital marketing\nDigital marketing uses phones and computers: WhatsApp, Facebook, Instagram, TikTok, email, search engines and websites. It suits small businesses because you can start with very little money and quickly see what works.\n\n## Marketing and selling\nMarketing helps people discover and trust you. Selling is the conversation where they decide to buy. You need both.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which of the 4 Ps is about where customers can buy?",
+       "options": [
+        "Price",
+        "Place",
+        "Promotion"
+       ],
+       "answer": 1,
+       "explain": "Place means where and how customers can buy."
+      },
+      {
+       "type": "practice",
+       "task": "Choose a real small business you know. Describe its product, price, place and promotion.",
+       "model_answer": "Example: a vegetable seller: vegetables (product), fair daily prices (price), her stall and WhatsApp orders (place), word of mouth and a signboard (promotion)."
+      }
+     ]
+    },
+    {
+     "title": "Know your customer",
+     "notes": "## Start with a person, not everyone\nThe more clearly you know who you serve, the easier it is to speak to them. 'Everyone' is not a customer group.\n\n## Four questions\n- **Who** are they (age, work, area)?\n- **What problem** do they want solved?\n- **Where** do they spend time online (WhatsApp groups, Facebook, TikTok)?\n- **What worries them** before buying (price, trust, delivery)?\n\n## Write a customer profile\nExample: 'Wanjiku, 28, works in Nairobi, wants affordable handmade bags she can pay for by M-Pesa, spends time on Instagram.'\n\n## Ask real people\nTalk to five people like your customer. Their words are better than guesses.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Why is 'everyone' a poor customer group?",
+       "options": [
+        "It is too vague to speak to",
+        "Everyone is too rich",
+        "It always costs more"
+       ],
+       "answer": 0,
+       "explain": "A clear group lets you choose the right message and place."
+      },
+      {
+       "type": "practice",
+       "task": "Write a customer profile (name, age, work, problem, where they spend time online) for something you could sell.",
+       "model_answer": "A good answer names one specific person, one specific problem, and a place online where you can reach them."
+      }
+     ]
+    },
+    {
+     "title": "A clear offer",
+     "notes": "## What an offer is\nYour offer is what the customer gets for their money, said clearly.\n\n## Three parts of a strong offer\n- **Value:** the benefit to the customer, not only the features.\n- **Clarity:** one short sentence anyone can understand.\n- **Proof:** photos, reviews or samples that show it is real.\n\n## Features and benefits\nFeature: 'Bag made from kitenge cloth.' Benefit: 'A bag nobody else has, strong enough for every day.'\n\n## Make it easy to say yes\nGive the price, say how to pay and how long delivery takes. Answer the questions before the customer has to ask them.\n\n## Be honest\nNever promise what you cannot deliver. One unhappy customer can tell many people.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which is a benefit?",
+       "options": [
+        "Made with a fast processor",
+        "Saves you two hours every week",
+        "Comes in a blue box"
+       ],
+       "answer": 1,
+       "explain": "Benefits describe what the customer gains."
+      },
+      {
+       "type": "practice",
+       "task": "Write your offer in one sentence, then list the proof you could show.",
+       "model_answer": "Example: 'Hand-sewn kitenge bags delivered in Nairobi within 2 days, pay by M-Pesa.' Proof: photos, customer messages, a sample."
+      }
+     ]
+    },
+    {
+     "title": "Goals and measuring",
+     "notes": "## Start with a goal\nA good goal is specific and has a date, for example: 'Get 10 enquiries on WhatsApp this month.'\n\n## Vanity numbers and real numbers\nLikes and followers feel good but do not pay bills. Better measures are **enquiries**, **orders** and **sales**.\n\n## A simple tracking sheet\nEvery week write down: posts made, enquiries received, orders, money earned. A notebook or spreadsheet is enough.\n\n## Learn from the numbers\nIf many people look but few ask, the offer or price may be unclear. If many ask but few buy, check trust and delivery. Change one thing at a time.\n\n## Keep it small\nFollow one or two numbers so you do not feel overwhelmed.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which number is closest to making money?",
+       "options": [
+        "Likes",
+        "Orders",
+        "Followers"
+       ],
+       "answer": 1,
+       "explain": "Orders show people are buying."
+      },
+      {
+       "type": "practice",
+       "task": "Set one goal for your business for the next 30 days with a number and a way to measure it.",
+       "model_answer": "Example: 'Receive 15 enquiries and make 5 sales by the end of next month, tracked in a notebook each Sunday.'"
+      }
+     ]
+    },
+    {
+     "title": "Marketing honestly and safely",
+     "notes": "## Honest claims\nDo not use fake reviews, fake discounts or photos that are not yours. It harms trust and can break the law.\n\n## Respect people's privacy\nAsk before adding people to a WhatsApp group or sending bulk messages. Keep customers' phone numbers private. Kenya's Data Protection Act, 2019 protects personal data, so collect only what you need and keep it safe.\n\n## Respect others' work\nUse your own photos or images you have permission to use.\n\n## Be inclusive\nWrite in plain language, describe images for people who cannot see them (a short caption or alt text), and add captions to videos.\n\n## Handle complaints well\nReply calmly, say sorry if you made a mistake and fix it. Polite replies build trust.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What should you do before adding someone to a business WhatsApp group?",
+       "options": [
+        "Add all your contacts",
+        "Ask for their permission",
+        "Nothing"
+       ],
+       "answer": 1,
+       "explain": "People should agree before you contact them in bulk."
+      },
+      {
+       "type": "practice",
+       "task": "Write a polite reply to a customer whose order arrived late.",
+       "model_answer": "A good reply thanks them, apologises, explains briefly, and says what you will do (refund, discount or a new delivery time) and when."
+      }
+     ]
+    }
+   ],
+   "exam": [
+    {
+     "q": "What are the 4 Ps?",
+     "options": [
+      "Product, price, place, promotion",
+      "People, paper, pens, phones",
+      "Post, print, pay, plan"
+     ],
+     "answer": 0,
+     "explain": "The 4 Ps are product, price, place and promotion."
+    },
+    {
+     "q": "Which describes digital marketing?",
+     "options": [
+      "Using phones and computers to reach customers",
+      "Only printing posters",
+      "Only radio adverts"
+     ],
+     "answer": 0,
+     "explain": "It uses WhatsApp, social media, email, search and websites."
+    },
+    {
+     "q": "Why write a customer profile?",
+     "options": [
+      "To fill a page",
+      "So you know who you are speaking to",
+      "To copy a competitor"
+     ],
+     "answer": 1,
+     "explain": "A clear customer makes your message clearer."
+    },
+    {
+     "q": "Which is a feature rather than a benefit?",
+     "options": [
+      "You will save time",
+      "The bag is made of kitenge cloth",
+      "You will feel confident"
+     ],
+     "answer": 1,
+     "explain": "A feature describes the product; a benefit is what the customer gains."
+    },
+    {
+     "q": "Which is the best goal?",
+     "options": [
+      "Do better",
+      "Get 10 enquiries on WhatsApp this month",
+      "Be famous"
+     ],
+     "answer": 1,
+     "explain": "A goal needs a number and a date."
+    },
+    {
+     "q": "Which measure matters most for a small shop?",
+     "options": [
+      "Orders and sales",
+      "Number of emojis used",
+      "Length of posts"
+     ],
+     "answer": 0,
+     "explain": "Money comes from orders."
+    },
+    {
+     "q": "What does Kenya's Data Protection Act, 2019 ask you to do?",
+     "options": [
+      "Share customer numbers freely",
+      "Collect only the personal data you need and keep it safe",
+      "Delete all customer records"
+     ],
+     "answer": 1,
+     "explain": "Personal data must be handled with care."
+    },
+    {
+     "q": "How should you reply to an unhappy customer?",
+     "options": [
+      "Ignore them",
+      "Argue in public",
+      "Reply calmly, apologise if needed and fix the problem"
+     ],
+     "answer": 2,
+     "explain": "Polite, helpful replies build trust."
+    }
+   ]
+  },
+  {
+   "title": "Customer research",
+   "summary": "Finding out what customers really want.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Talking to customers"
+    },
+    {
+     "title": "Surveys with WhatsApp and Google Forms"
+    },
+    {
+     "title": "Competitor research"
+    },
+    {
+     "title": "Customer problems and words"
+    },
+    {
+     "title": "Writing customer personas"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Brand and message",
+   "summary": "Name, voice and promise.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What a brand is"
+    },
+    {
+     "title": "Choosing a name"
+    },
+    {
+     "title": "Your promise and voice"
+    },
+    {
+     "title": "Logo and colours basics"
+    },
+    {
+     "title": "Consistency across platforms"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "WhatsApp Business",
+   "summary": "Selling and serving customers on WhatsApp.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Setting up WhatsApp Business"
+    },
+    {
+     "title": "Catalogue and quick replies"
+    },
+    {
+     "title": "Status and broadcast lists"
+    },
+    {
+     "title": "Groups and communities"
+    },
+    {
+     "title": "Good manners and privacy"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Facebook and Instagram",
+   "summary": "Pages, posts and groups.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Creating a page or profile"
+    },
+    {
+     "title": "Content that works"
+    },
+    {
+     "title": "Posting schedule"
+    },
+    {
+     "title": "Stories and reels"
+    },
+    {
+     "title": "Groups and Marketplace"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "TikTok and short video",
+   "summary": "Making short videos that help your business.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "How short video works"
+    },
+    {
+     "title": "Ideas and scripts"
+    },
+    {
+     "title": "Filming with a phone"
+    },
+    {
+     "title": "Editing basics"
+    },
+    {
+     "title": "Captions and accessibility"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Writing copy that sells",
+   "summary": "Words that help people decide.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Headlines"
+    },
+    {
+     "title": "Benefits and proof"
+    },
+    {
+     "title": "Calls to action"
+    },
+    {
+     "title": "Writing in Kiswahili and English"
+    },
+    {
+     "title": "Editing and checking"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Photos and simple video",
+   "summary": "Clear images with a phone.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Light and background"
+    },
+    {
+     "title": "Composition"
+    },
+    {
+     "title": "Editing photos"
+    },
+    {
+     "title": "Product photos"
+    },
+    {
+     "title": "Describing images"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Email and SMS marketing",
+   "summary": "Reaching customers directly.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Building a contact list with permission"
+    },
+    {
+     "title": "Writing a message"
+    },
+    {
+     "title": "Sending and timing"
+    },
+    {
+     "title": "Rules and consent"
+    },
+    {
+     "title": "Measuring results"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Search and Google Business Profile",
+   "summary": "Being found when people search.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "How search works"
+    },
+    {
+     "title": "Keywords"
+    },
+    {
+     "title": "Google Business Profile"
+    },
+    {
+     "title": "Reviews"
+    },
+    {
+     "title": "Local search"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Paid adverts basics",
+   "summary": "Spending small amounts wisely.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "How online ads work"
+    },
+    {
+     "title": "Setting a budget"
+    },
+    {
+     "title": "Choosing an audience"
+    },
+    {
+     "title": "Writing an ad"
+    },
+    {
+     "title": "Measuring and stopping"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Analytics and reporting",
+   "summary": "Understanding your numbers.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What to measure"
+    },
+    {
+     "title": "Reading platform insights"
+    },
+    {
+     "title": "Simple tracking sheet"
+    },
+    {
+     "title": "Learning from results"
+    },
+    {
+     "title": "Monthly report"
+    }
+   ],
+   "exam": []
+  }
+ ]
+}

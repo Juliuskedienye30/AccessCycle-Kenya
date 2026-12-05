@@ -1,0 +1,231 @@
+{
+  "course": "Data Structures and Algorithms with C++",
+  "grants": ["C++ programming", "Data structures and algorithms"],
+  "modules": [
+    {
+      "title": "Problem specification and program design",
+      "summary": "Turn a clear problem statement into an algorithm using specifications, pseudocode, flowcharts, and modular top-down design.",
+      "pass_mark": 70,
+      "topics": [
+        {
+          "title": "Understand and specify the problem",
+          "notes": "## Start with the problem, not the code\nBefore choosing a data structure or writing C++, work out exactly what the program must do. A **problem specification** states the inputs, the required outputs, and the rules that connect them.\n\n## Inputs, processing, and outputs\nFor a program that finds the average of marks, the inputs are the marks, the processing is their sum divided by their count, and the output is the average. Also define constraints: are marks integers, can the list be empty, and what range is valid?\n\n## Preconditions and postconditions\nA **precondition** must be true before an operation starts (for example, the list contains at least one mark). A **postcondition** describes what must be true when it finishes (for example, the returned value is the arithmetic mean of every mark).\n\n## Check examples and edge cases\nWork through a small ordinary example and boundary cases. For an average, try one mark, several marks, and an empty list. Deciding what an empty list means is part of the specification, not a detail to guess while coding.",
+          "exercises": [
+            {
+              "type": "choice",
+              "q": "What belongs in a problem specification?",
+              "options": ["Inputs, required outputs, and relevant rules or constraints", "Only the name of the program", "The C++ compiler version only"],
+              "answer": 0,
+              "explain": "A useful specification makes the problem's inputs, expected result, and constraints explicit before implementation."
+            },
+            {
+              "type": "practice",
+              "task": "Specify a program that finds the largest of a list of integers. State its input, output, one precondition, and one edge case.",
+              "model_answer": "Input: a list of integers. Output: the largest value in the list. Precondition: the list is not empty. Edge case: a one-element list, whose only value must be returned."
+            }
+          ]
+        },
+        {
+          "title": "Algorithms, pseudocode, and flowcharts",
+          "notes": "## What makes an algorithm?\nAn **algorithm** is a finite, ordered set of precise steps that solves a problem. Its steps must be clear enough to carry out, it must eventually stop, and it should produce the result required by the specification.\n\n## Three basic control structures\n- **Sequence:** do steps in order.\n- **Selection:** choose a path using a condition, such as `if mark >= passMark`.\n- **Repetition:** repeat steps while a condition holds or for each item in a collection.\n\nThese structures are enough to express ordinary structured programs when combined carefully.\n\n## Pseudocode\nPseudocode describes logic without committing to C++ syntax. For a running total:\n\n```text\nSET total TO 0\nFOR EACH mark IN marks\n    total = total + mark\nRETURN total\n```\n\nIndentation makes the loop body visible. Use names and conditions that state the intent; pseudocode is for communicating and checking the algorithm, not for compiling.\n\n## Flowcharts\nA flowchart draws the same logic. Common conventions include an oval for start/end, a parallelogram for input/output, a rectangle for an action, and a diamond for a decision. Arrows show the order of control. A decision normally has labeled branches such as Yes and No.",
+          "exercises": [
+            {
+              "type": "choice",
+              "q": "Which control structure chooses between two paths based on a condition?",
+              "options": ["Sequence", "Selection", "Storage"],
+              "answer": 1,
+              "explain": "Selection, commonly represented by an if/else decision, follows a path chosen by a condition."
+            },
+            {
+              "type": "practice",
+              "task": "Write pseudocode that reads an integer and outputs whether it is even or odd.",
+              "model_answer": "READ number. IF number modulo 2 equals 0, OUTPUT \"even\"; OTHERWISE, OUTPUT \"odd\". The decision uses the remainder after division by 2."
+            }
+          ]
+        },
+        {
+          "title": "Top-down and modular design",
+          "notes": "## Break a large problem into smaller ones\n**Top-down design** starts with the whole task and repeatedly divides it into smaller tasks. A student-record program might be divided into reading records, calculating results, and displaying a report.\n\n## Modules and clear responsibilities\nA function or module should have a focused responsibility and a clear interface: what information it receives and what result or effect it produces. Smaller parts are easier to understand, test, and reuse. Avoid making one function responsible for unrelated work.\n\n## Trace before implementation\nWalk through the algorithm using a small example. Record how important variables change after each step. This can reveal a wrong condition, a missing update, or a case the design forgot.\n\n## Design, implement, test\nA dependable workflow is to clarify the specification, design the algorithm, review it with examples, implement it, then test normal and boundary cases. Tests should come from the requirements, not only from the examples that inspired the code.",
+          "exercises": [
+            {
+              "type": "choice",
+              "q": "What is the main purpose of top-down design?",
+              "options": ["Split a large problem into smaller, manageable tasks", "Avoid writing a specification", "Put every operation in one function"],
+              "answer": 0,
+              "explain": "Top-down design decomposes the overall problem into smaller parts with clearer responsibilities."
+            },
+            {
+              "type": "practice",
+              "task": "Break a program that reads marks, calculates the class average, and prints a report into three small modules. State each module's responsibility.",
+              "model_answer": "One module reads and validates the marks; one calculates the average from the validated values; one displays the average and any required report text. Each module has one clear responsibility."
+            }
+          ]
+        }
+      ],
+      "exam": [
+        {"q": "Which statement best describes a problem specification?", "options": ["It defines inputs, outputs, and constraints", "It lists only variable names", "It is the finished executable"], "answer": 0, "explain": "A specification describes the problem contract before implementation."},
+        {"q": "A condition that must be true before a function runs is its...", "options": ["Postcondition", "Precondition", "Output"], "answer": 1, "explain": "A precondition is required before the operation starts."},
+        {"q": "What is an edge case for a function that averages a list?", "options": ["A list with one item or no items", "A list whose name is short", "A comment above the function"], "answer": 0, "explain": "Boundary inputs such as one item or an empty list can expose missing rules."},
+        {"q": "Which property should an algorithm have?", "options": ["It must eventually finish", "It must use a flowchart", "It must contain a loop"], "answer": 0, "explain": "An algorithm should be finite and terminate."},
+        {"q": "In pseudocode, why is indentation useful?", "options": ["It shows which steps belong inside a control structure", "It makes the text compile as C++", "It changes the algorithm's output"], "answer": 0, "explain": "Indentation makes the structure and scope of steps easier to read."},
+        {"q": "Which flowchart shape commonly represents a decision?", "options": ["Diamond", "Oval", "Parallelogram"], "answer": 0, "explain": "A diamond represents a decision with outgoing branches."},
+        {"q": "What is top-down design?", "options": ["Decomposing a large task into smaller tasks", "Writing code before understanding the problem", "Testing only the final output"], "answer": 0, "explain": "Top-down design progressively breaks the overall task into manageable parts."},
+        {"q": "Why test boundary cases?", "options": ["They check behavior at important limits or unusual valid inputs", "They replace the need for a specification", "They make every program faster"], "answer": 0, "explain": "Boundary tests check cases such as empty or one-item collections that ordinary examples may miss."}
+      ]
+    },
+    {
+      "title": "C++ foundations for algorithms",
+      "summary": "Write and trace small modern C++ programs using variables, input/output, decisions, loops, and functions.",
+      "pass_mark": 70,
+      "topics": [
+        {
+          "title": "Program structure, values, and input/output",
+          "notes": "## A small modern C++ program\nA standard C++ program includes the headers it uses and starts execution in `int main()`. For example:\n\n```cpp\n#include <iostream>\n\nint main() {\n    int count{};\n    std::cin >> count;\n    std::cout << count << '\\n';\n    return 0;\n}\n```\n\n`std::cin` reads input, while `std::cout` writes output. `return 0` reports successful completion. Older teaching material may use `<iostream.h>` or `void main()`; use standard headers and `int main()` for portable modern C++.\n\n## Choosing types\nUse `int` for whole-number counts, `double` for values that can have a fractional part, `bool` for true/false conditions, and `std::string` for text. Initialize variables before reading or using them. A type should match the meaning and range of the data.\n\n## Expressions and assignment\nAn assignment such as `total = total + value;` calculates the right side and stores the result in `total`. `=` means assignment; `==` compares two values. Integer division discards the fractional part, so use a floating-point operand when a fractional result is required.",
+          "exercises": [
+            {"type": "choice", "q": "What is the standard return type of C++'s main function?", "options": ["int", "void", "string"], "answer": 0, "explain": "Portable standard C++ programs use `int main()`."},
+            {"type": "choice", "q": "Which type is most suitable for a true-or-false condition?", "options": ["bool", "double", "string"], "answer": 0, "explain": "`bool` represents the values true and false."},
+            {"type": "practice", "task": "Write a short modern C++ program that reads two integers and prints their sum. Include the header and main function.", "model_answer": "#include <iostream>\\nint main() { int a{}, b{}; std::cin >> a >> b; std::cout << a + b << '\\\\n'; return 0; }"}
+          ]
+        },
+        {
+          "title": "Conditions and repetition",
+          "notes": "## Selection with conditions\nUse `if` and `else` to choose between actions. A comparison such as `score >= 50` has a Boolean result. Combine conditions with `&&` (and), `||` (or), and `!` (not), using parentheses when they make the intended grouping clearer.\n\n## Repetition with loops\nA `for` loop is useful when the number of repetitions is known or when processing a range of indices. A `while` loop repeats as long as its condition is true. In either case, check that the loop makes progress toward stopping; an unchanged condition can create an infinite loop.\n\n## Trace loop variables\nFor a loop that counts from 0 to `n - 1`, write down the value before each iteration and after the update. Pay attention to whether the final condition uses `< n` or `<= n`; that distinction often determines whether an index stays in range.\n\n## Input validation\nWhen input must meet a rule, check it before relying on it. For example, a count used to size a collection should not be negative. Decide what to do with invalid input as part of the problem specification.",
+          "exercises": [
+            {"type": "choice", "q": "Which condition checks that `x` is at least 10?", "options": ["x >= 10", "x = 10", "x < 10"], "answer": 0, "explain": "`>=` means greater than or equal to."},
+            {"type": "choice", "q": "What can cause a while loop to run forever?", "options": ["Its condition never becomes false", "It has an indented body", "It uses an integer"], "answer": 0, "explain": "A loop must eventually make its condition false or stop another way."},
+            {"type": "practice", "task": "Write pseudocode or C++ that prints the integers from 1 through 5 using a loop. Be precise about the loop boundary.", "model_answer": "For example: `for (int i = 1; i <= 5; ++i) { std::cout << i << '\\\\n'; }`. The condition `i <= 5` includes 5, and the increment makes progress."}
+          ]
+        },
+        {
+          "title": "Functions and decomposition in C++",
+          "notes": "## Functions name reusable operations\nA function gives a task a name, accepts parameters, and may return a result. For example, `int square(int value)` can return `value * value`. Callers pass arguments that match the parameter types.\n\n## Return values and void functions\nA function with a non-`void` return type must return an appropriate value on every path. A `void` function performs an action without returning a value. Keep function names and parameters meaningful so the purpose is clear at the call site.\n\n## Scope and local variables\nA local variable is available only within its block or function. Pass data through parameters and return values rather than relying on unrelated global state. This makes the function easier to test and understand.\n\n## Build incrementally\nWrite and compile a small function before adding more features. Test it with ordinary values and boundary cases, then use it from `main` or another function. Function decomposition connects the program design from Module 1 to an actual C++ implementation.",
+          "exercises": [
+            {"type": "choice", "q": "What should a function declared to return `int` do on every normal path?", "options": ["Return an integer value", "Print a value but return nothing", "Declare a global variable"], "answer": 0, "explain": "A non-void function must provide a value compatible with its return type."},
+            {"type": "choice", "q": "What is a function parameter?", "options": ["A named input received by a function", "The result printed by the compiler", "A loop that repeats a function"], "answer": 0, "explain": "Parameters describe the inputs a function receives."},
+            {"type": "practice", "task": "Describe a C++ function that receives two integers and returns the larger one. State its return type, name, and parameters.", "model_answer": "One valid signature is `int larger(int first, int second)`. It takes two integer parameters and returns the greater value; the specification should also define what happens when they are equal."}
+          ]
+        }
+      ],
+      "exam": [
+        {"q": "Which header is the standard choice for `std::cin` and `std::cout`?", "options": ["<iostream>", "<iostream.h>", "<stdio>"], "answer": 0, "explain": "Modern standard C++ declares the stream objects through `<iostream>`."},
+        {"q": "What does `==` do in a condition?", "options": ["Compares two values", "Assigns a value", "Declares a variable"], "answer": 0, "explain": "`==` tests equality; `=` assigns."},
+        {"q": "Which type is appropriate for a possibly fractional measurement?", "options": ["double", "bool", "int only"], "answer": 0, "explain": "`double` can represent fractional values."},
+        {"q": "What does `std::cin` normally do?", "options": ["Reads input", "Prints output", "Ends a loop"], "answer": 0, "explain": "`std::cin` reads from standard input."},
+        {"q": "Which operator means logical AND in C++?", "options": ["&&", "||", "!="], "answer": 0, "explain": "`&&` is logical AND; both conditions must be true."},
+        {"q": "A loop condition is `i < 5` and `i` starts at 0, increasing by 1. Which values are processed?", "options": ["0 through 4", "0 through 5", "1 through 5"], "answer": 0, "explain": "The loop stops before `i` reaches 5."},
+        {"q": "Why should a loop update a value that affects its stopping condition?", "options": ["So the loop can eventually terminate", "So the compiler can infer a new type", "So the output is automatically sorted"], "answer": 0, "explain": "If the condition never changes to false, the loop may not terminate."},
+        {"q": "What is a benefit of using a function for one well-defined task?", "options": ["It can make code easier to test and reuse", "It removes the need to choose types", "It guarantees the program has no errors"], "answer": 0, "explain": "Focused functions support reuse and isolated testing, though they do not guarantee correctness."}
+      ]
+    },
+    {
+      "title": "Algorithm analysis and complexity",
+      "summary": "Measure how an algorithm's time and memory use grow as input size increases; interpret best, average, and worst cases.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Input size and operation counts", "notes": "", "exercises": []},
+        {"title": "Big O, Omega, and Theta", "notes": "", "exercises": []},
+        {"title": "Best, average, and worst cases", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Abstract data types and array-based lists",
+      "summary": "Describe collections by their operations, then implement list-like behavior using arrays and C++ vectors.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Abstract data types and interfaces", "notes": "", "exercises": []},
+        {"title": "Arrays, indices, and bounds", "notes": "", "exercises": []},
+        {"title": "Lists with std::vector", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Linked lists",
+      "summary": "Model nodes and links, and reason about traversal, insertion, deletion, and the trade-offs against arrays.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Nodes, links, and list structure", "notes": "", "exercises": []},
+        {"title": "Traversal and insertion", "notes": "", "exercises": []},
+        {"title": "Deletion, edge cases, and list trade-offs", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Stacks and queues",
+      "summary": "Use LIFO and FIFO abstractions, learn their operations, and connect them to practical algorithms.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Stack operations and applications", "notes": "", "exercises": []},
+        {"title": "Queue operations and applications", "notes": "", "exercises": []},
+        {"title": "Implementing and testing stack and queue behavior", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Recursion",
+      "summary": "Design recursive solutions with base cases and smaller subproblems, and trace their calls and results.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Base cases and recursive cases", "notes": "", "exercises": []},
+        {"title": "Tracing recursive calls", "notes": "", "exercises": []},
+        {"title": "Recursion, iteration, and cost", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Trees and binary search trees",
+      "summary": "Understand tree terminology, traverse binary trees, and apply basic binary-search-tree operations.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Tree terminology and representations", "notes": "", "exercises": []},
+        {"title": "Preorder, inorder, and postorder traversal", "notes": "", "exercises": []},
+        {"title": "Binary search tree search and updates", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Sorting algorithms",
+      "summary": "Trace common sorting methods, compare their growth rates, and select an algorithm for a stated need.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Insertion sort and selection sort", "notes": "", "exercises": []},
+        {"title": "Merge sort and quicksort", "notes": "", "exercises": []},
+        {"title": "Stability, in-place sorting, and comparison", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Searching algorithms",
+      "summary": "Compare linear and binary search, state their preconditions, and reason about correctness and efficiency.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Linear search", "notes": "", "exercises": []},
+        {"title": "Binary search and its sorted-input requirement", "notes": "", "exercises": []},
+        {"title": "Choosing a search strategy", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Hashing and hash tables",
+      "summary": "Extension topic: map keys to table positions, handle collisions, and evaluate hash-table trade-offs.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Hash functions and table operations", "notes": "", "exercises": []},
+        {"title": "Collision handling", "notes": "", "exercises": []},
+        {"title": "Load factor and performance", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    },
+    {
+      "title": "Graphs and algorithmic problem solving",
+      "summary": "Extension topic: represent graphs and explore traversal and shortest-path ideas through a small integrated design task.",
+      "pass_mark": 70,
+      "topics": [
+        {"title": "Vertices, edges, and graph representations", "notes": "", "exercises": []},
+        {"title": "Breadth-first and depth-first traversal", "notes": "", "exercises": []},
+        {"title": "Integrated design, implementation, and testing", "notes": "", "exercises": []}
+      ],
+      "exam": []
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+ "course": "Online Business",
+ "modules": [
+  {
+   "title": "Starting an online business",
+   "summary": "What an online business is, how to find something people want, how to price it, the basics of trust and rules in Kenya, and how to open a simple first shop.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What an online business is",
+     "notes": "## The idea\nAn online business uses the internet to find customers, take orders or deliver the product. You can start with only a phone.\n\n## Four common types\n- **Selling things:** clothes, food items, crafts, phone accessories.\n- **Selling services:** typing, design, tutoring, social media help.\n- **Digital products:** guides, templates, recordings.\n- **Reselling:** buying from a supplier and selling at a higher price.\n\n## Start where customers already are\nWhatsApp Business and a Facebook page are good first places because many customers use them every day.\n\n## Good things and hard things\nGood: low start-up cost, wide reach. Hard: customers cannot touch the product, so trust, clear photos and honest delivery matter a lot.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which is a service rather than a product?",
+       "options": [
+        "A crochet bag",
+        "Typing documents for clients",
+        "A phone case"
+       ],
+       "answer": 1,
+       "explain": "A service is work you do for someone."
+      },
+      {
+       "type": "practice",
+       "task": "Choose one type of online business and say why it could suit you.",
+       "model_answer": "A good answer names the type and links it to your skills, money and time, for example selling crafts you already make."
+      }
+     ]
+    },
+    {
+     "title": "Finding something people want",
+     "notes": "## Start with a problem\nThe best businesses solve a problem that people already have and will pay to fix.\n\n## Look around you\nWhat do people near you complain about? What do they buy often? What do they find hard to get?\n\n## Test before you spend\nAsk five possible customers if they would buy and for how much. Show a photo and a price. Take pre-orders if you can. If nobody wants it, change the idea before spending money.\n\n## Learn from competitors\nLook at who else sells something similar. What do they do well? What do customers complain about? You can do that better or offer something different.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What is the best way to test an idea cheaply?",
+       "options": [
+        "Ask five possible customers and show a photo and price",
+        "Buy a lot of stock first",
+        "Guess"
+       ],
+       "answer": 0,
+       "explain": "Asking real people costs almost nothing."
+      },
+      {
+       "type": "practice",
+       "task": "Write a problem people near you have and one product or service that could solve it.",
+       "model_answer": "A good answer names a clear problem, for example 'Office workers have no time to buy lunch', and a solution, such as delivering packed lunches."
+      }
+     ]
+    },
+    {
+     "title": "Costs and pricing",
+     "notes": "## Know your costs\nAdd up everything it costs to sell one item: the thing itself or the materials, packaging, delivery, mobile data, and a fair amount for your time.\n\n## Profit\n**Profit = price − cost.** If an item costs you 300 shillings and you sell it for 500, your profit is 200 shillings.\n\n## Margin\nMargin is profit as a share of the price. 200 out of 500 is 40 percent.\n\n## Break-even\nBreak-even is the number of items you must sell to cover your fixed costs. **Break-even = fixed costs ÷ profit per item.** If you pay 4,000 shillings a month in fixed costs and make 200 profit per item, you must sell 20 items to break even.\n\n## Do not forget\nAllow for losses, returns and slow weeks. Check that your price is not below your cost.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "An item costs 300 and sells for 500. What is the profit?",
+       "options": [
+        "200",
+        "800",
+        "300"
+       ],
+       "answer": 0,
+       "explain": "500 minus 300 is 200."
+      },
+      {
+       "type": "choice",
+       "q": "Fixed costs are 4,000 a month and profit per item is 200. How many items to break even?",
+       "options": [
+        "20",
+        "40",
+        "2"
+       ],
+       "answer": 0,
+       "explain": "4,000 divided by 200 is 20."
+      },
+      {
+       "type": "practice",
+       "task": "Choose a product. List its costs and choose a price. Work out the profit per item.",
+       "model_answer": "A good answer lists every cost (item, packaging, delivery, data), adds them, and shows price minus cost as the profit."
+      }
+     ]
+    },
+    {
+     "title": "Trust, records and rules in Kenya",
+     "notes": "## Build trust\nUse clear photos, a clear price list, honest delivery times and polite replies. Keep screenshots of orders and payments.\n\n## Keep records\nWrite down every sale and every cost with the date. A notebook or a spreadsheet is enough. Records show whether you are really making money.\n\n## Registering and tax\nMany businesses need to register a business name and get a tax number from the Kenya Revenue Authority. Some also need a county permit, and some products need extra licences, for example food. Requirements and fees change, so check with the official government websites and offices before you start trading in a bigger way.\n\n## Protect your customers' data\nKeep phone numbers and addresses private. Collect only what you need to deliver the order.\n\n## Avoid fraud\nNever accept a payment confirmation message as proof without checking that the money has reached your account.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Why keep records of your sales and costs?",
+       "options": [
+        "To see whether you are really making money",
+        "Because the internet requires it",
+        "To make the business look big"
+       ],
+       "answer": 0,
+       "explain": "Records show your true profit."
+      },
+      {
+       "type": "practice",
+       "task": "List three official things you will check before growing your business (for example registration, tax, permits) and where you will find the information.",
+       "model_answer": "A good answer names the business name registration, a tax number with KRA, and county or product permits, and says you will check the official websites or offices."
+      }
+     ]
+    },
+    {
+     "title": "Your first simple shop",
+     "notes": "## WhatsApp Business\nIt is a free app for small businesses. You can add a **catalogue** with photos and prices, set **quick replies** for common questions, and use **labels** to track orders.\n\n## A Facebook page\nA page lets people find you, see photos and send messages. Use the same name and picture everywhere so you are easy to recognise.\n\n## Photos and prices\nTake photos in daylight showing the whole item. Write the price and size in every post.\n\n## Payments and delivery\nSay clearly how to pay (for example M-Pesa), when delivery happens and who pays for it. Confirm payment before you send goods.\n\n## Start small\nBegin with a few items. Learn from the first ten customers. Ask what they liked and what to improve.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What is a WhatsApp Business catalogue?",
+       "options": [
+        "A list of your products with photos and prices",
+        "A bank account",
+        "A paid advert"
+       ],
+       "answer": 0,
+       "explain": "It helps customers see what you sell."
+      },
+      {
+       "type": "practice",
+       "task": "Write three quick replies you would save for your shop (for example price, delivery, payment).",
+       "model_answer": "Good replies are short and polite, for example 'Thank you for asking. The bag costs 1,500 shillings. We deliver in Nairobi within 2 days. You can pay by M-Pesa.'"
+      }
+     ]
+    }
+   ],
+   "exam": [
+    {
+     "q": "Which is a digital product?",
+     "options": [
+      "A printed poster",
+      "A downloadable guide",
+      "A bag of rice"
+     ],
+     "answer": 1,
+     "explain": "Digital products are delivered online."
+    },
+    {
+     "q": "What is a good first place to sell for many small businesses?",
+     "options": [
+      "WhatsApp Business or a Facebook page",
+      "A big shop with many staff",
+      "A TV advert"
+     ],
+     "answer": 0,
+     "explain": "Many customers already use them."
+    },
+    {
+     "q": "What is the best way to test whether people want your idea?",
+     "options": [
+      "Ask possible customers and show a photo and price",
+      "Buy a lot of stock",
+      "Assume they will"
+     ],
+     "answer": 0,
+     "explain": "Test cheaply before spending."
+    },
+    {
+     "q": "Profit equals...",
+     "options": [
+      "Price minus cost",
+      "Price plus cost",
+      "Cost divided by price"
+     ],
+     "answer": 0,
+     "explain": "Profit is what you keep after costs."
+    },
+    {
+     "q": "Fixed costs 6,000, profit per item 300. How many items to break even?",
+     "options": [
+      "20",
+      "200",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "6,000 divided by 300 is 20."
+    },
+    {
+     "q": "Why keep records?",
+     "options": [
+      "To know your real profit",
+      "To pay more tax",
+      "They are not useful"
+     ],
+     "answer": 0,
+     "explain": "Records show how the business is really doing."
+    },
+    {
+     "q": "What should you do before growing your business in Kenya?",
+     "options": [
+      "Check registration, tax and permit requirements with official sources",
+      "Ignore all rules",
+      "Ask only friends"
+     ],
+     "answer": 0,
+     "explain": "Rules and fees change, so use official information."
+    },
+    {
+     "q": "When should you confirm payment?",
+     "options": [
+      "Before sending the goods",
+      "Never",
+      "A month after delivery"
+     ],
+     "answer": 0,
+     "explain": "Confirming first protects you."
+    }
+   ]
+  },
+  {
+   "title": "Market research",
+   "summary": "Understanding demand and competitors.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Customer interviews"
+    },
+    {
+     "title": "Competitor study"
+    },
+    {
+     "title": "Pricing research"
+    },
+    {
+     "title": "Trends"
+    },
+    {
+     "title": "Writing findings"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Business model and pricing",
+   "summary": "How the business makes money.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Value proposition"
+    },
+    {
+     "title": "Costs and margins"
+    },
+    {
+     "title": "Pricing methods"
+    },
+    {
+     "title": "Break-even"
+    },
+    {
+     "title": "Simple budget"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Sourcing and suppliers",
+   "summary": "Finding and working with suppliers.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Finding suppliers"
+    },
+    {
+     "title": "Comparing quotes"
+    },
+    {
+     "title": "Quality checks"
+    },
+    {
+     "title": "Orders and stock"
+    },
+    {
+     "title": "Building relationships"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Setting up an online shop",
+   "summary": "Shops on social media and websites.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "WhatsApp Business shop"
+    },
+    {
+     "title": "Facebook shop"
+    },
+    {
+     "title": "Simple website options"
+    },
+    {
+     "title": "Product pages"
+    },
+    {
+     "title": "Policies"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Payments and M-Pesa",
+   "summary": "Taking money safely.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Payment options"
+    },
+    {
+     "title": "M-Pesa Till and Paybill"
+    },
+    {
+     "title": "Checking payments"
+    },
+    {
+     "title": "Refunds"
+    },
+    {
+     "title": "Fraud"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Delivery and logistics",
+   "summary": "Getting products to customers.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Delivery options"
+    },
+    {
+     "title": "Costs and pricing delivery"
+    },
+    {
+     "title": "Packaging"
+    },
+    {
+     "title": "Tracking"
+    },
+    {
+     "title": "Returns"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Customer service",
+   "summary": "Keeping customers happy.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Quick polite replies"
+    },
+    {
+     "title": "Handling complaints"
+    },
+    {
+     "title": "Reviews"
+    },
+    {
+     "title": "Following up"
+    },
+    {
+     "title": "Loyalty"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Marketing your shop",
+   "summary": "Getting customers.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Photos and posts"
+    },
+    {
+     "title": "Offers"
+    },
+    {
+     "title": "WhatsApp status and groups"
+    },
+    {
+     "title": "Referral offers"
+    },
+    {
+     "title": "Measuring"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Record keeping and simple accounting",
+   "summary": "Knowing your numbers.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Sales and expenses book"
+    },
+    {
+     "title": "Cash flow"
+    },
+    {
+     "title": "Stock records"
+    },
+    {
+     "title": "Monthly summary"
+    },
+    {
+     "title": "Tools"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Registration, licences and tax",
+   "summary": "Doing things properly in Kenya.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Business names and registration"
+    },
+    {
+     "title": "KRA obligations"
+    },
+    {
+     "title": "Permits"
+    },
+    {
+     "title": "Contracts"
+    },
+    {
+     "title": "Where to get help"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Growing and funding",
+   "summary": "Taking the business further.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Reinvesting profit"
+    },
+    {
+     "title": "Savings groups"
+    },
+    {
+     "title": "Loans and risks"
+    },
+    {
+     "title": "Hiring help"
+    },
+    {
+     "title": "Planning next year"
+    }
+   ],
+   "exam": []
+  }
+ ]
+}

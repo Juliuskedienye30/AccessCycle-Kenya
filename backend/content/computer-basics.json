@@ -1,0 +1,684 @@
+{
+ "course": "Computer Basics",
+ "modules": [
+  {
+   "title": "Getting to know your computer",
+   "summary": "What a computer is, its parts, how to switch it on and off safely, and how to use the keyboard and mouse.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What a computer is and what it does",
+     "notes": "## The idea in one sentence\nA computer is a machine that takes in information, works on it, shows you the result, and can keep it for later.\n\n## The four jobs\n- **Input:** you give the computer information, for example by typing or tapping.\n- **Processing:** the computer works on that information.\n- **Output:** the computer shows or plays the result on a screen or through speakers.\n- **Storage:** the computer keeps your work so you can open it again.\n\n## Computers are everywhere\nA laptop, a desktop, a tablet and a smartphone are all computers. They differ in size and in how you use them, but they do the same four jobs.\n\n## Hardware and software\n**Hardware** is the parts you can touch. **Software** is the programs that tell the hardware what to do, such as a web browser or a word processor. You need both.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which job does a computer do when it shows your typed letter on the screen?",
+       "options": [
+        "Input",
+        "Output",
+        "Storage"
+       ],
+       "answer": 1,
+       "explain": "Showing results is output."
+      },
+      {
+       "type": "practice",
+       "task": "Write down three computers you or people you know use (for example a phone). For each one say what it is used for.",
+       "model_answer": "Any three are fine, for example: a smartphone for calls and WhatsApp, a laptop for typing documents, a tablet used as a shop till. Each one takes input, processes it, gives output and stores data."
+      }
+     ]
+    },
+    {
+     "title": "The parts you can see",
+     "notes": "## Main parts of a desktop computer\n- **Monitor:** the screen that shows what the computer is doing.\n- **System unit:** the box that holds the processor, memory and storage.\n- **Keyboard:** for typing letters, numbers and shortcuts.\n- **Mouse:** for pointing and clicking.\n\n## Laptops\nA laptop puts the screen, keyboard and a **touchpad** in one folding case, with a battery. You can use it anywhere, but it costs more than a desktop with the same power and it is easier to lose or damage.\n\n## Ports and cables\nPorts are the sockets on the sides or back. **USB** ports connect flash drives, mice and keyboards. A **headphone** socket connects earphones. A **charger** port gives power.\n\n## Making it comfortable\nSit with your back supported and the screen at eye level. If small text is hard to read you can make it bigger in the computer's settings. You will learn how in Module 3.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which part holds the processor, memory and storage on a desktop computer?",
+       "options": [
+        "Monitor",
+        "System unit",
+        "Mouse"
+       ],
+       "answer": 1,
+       "explain": "The system unit is the box with the main parts inside."
+      },
+      {
+       "type": "choice",
+       "q": "What does a USB port connect?",
+       "options": [
+        "A flash drive or a mouse",
+        "Only the monitor",
+        "Only the internet"
+       ],
+       "answer": 0,
+       "explain": "USB is used for many small devices such as flash drives, mice and keyboards."
+      }
+     ]
+    },
+    {
+     "title": "Inside the computer: processor, memory and storage",
+     "notes": "## The processor (CPU)\nThe processor is the computer's brain. It follows instructions very quickly. A faster processor finishes tasks sooner.\n\n## Memory (RAM)\nRAM is the computer's short-term working space. It holds the programs and files you have open **right now**. When you switch the computer off, RAM is emptied.\n\n## Storage\nStorage keeps your files for the long term, even when the power is off. It is measured in **gigabytes (GB)** or **terabytes (TB)**.\n\n## A simple comparison\nThink of a desk and a cupboard. RAM is the desk where you spread out the work you are doing now. Storage is the cupboard where you keep things safely. A bigger desk lets you do more at once. A bigger cupboard lets you keep more.\n\n## Why it matters\nIf your computer is slow with many programs open, it may need more RAM. If it says the disk is full, you need more storage or fewer files.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What happens to the contents of RAM when you switch the computer off?",
+       "options": [
+        "They are saved forever",
+        "They are emptied",
+        "They move to the monitor"
+       ],
+       "answer": 1,
+       "explain": "RAM is short-term working space. Save your work to storage first."
+      },
+      {
+       "type": "practice",
+       "task": "Using the desk and cupboard idea, explain in two sentences the difference between RAM and storage to a friend.",
+       "model_answer": "RAM is like the desk: it holds what you are working on right now and is cleared when you switch off. Storage is like the cupboard: it keeps your files safely for a long time."
+      }
+     ]
+    },
+    {
+     "title": "Switching on, logging in and shutting down safely",
+     "notes": "## Switching on\nPress the power button once and wait. The computer loads its **operating system** (for example Windows). Do not keep pressing the button.\n\n## Logging in\nMany computers ask for a password or PIN so that only you can use them. Choose one you can remember and do not share it. You will learn more about strong passwords in Module 10.\n\n## Shutting down properly\n1. Save your work.\n2. Close your programs.\n3. Open the **Start** menu, choose the **power** icon, then **Shut down**.\n\n## Why not just hold the power button?\nSwitching off by force can damage files that are still being saved. Only do it if the computer is completely frozen.\n\n## Sleep and restart\n**Sleep** pauses the computer to save power and wakes quickly. **Restart** switches it off and on again, which often fixes small problems.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What should you do before shutting down?",
+       "options": [
+        "Save your work",
+        "Unplug the charger",
+        "Press the power button five times"
+       ],
+       "answer": 0,
+       "explain": "Saving first keeps your work safe."
+      },
+      {
+       "type": "choice",
+       "q": "Which option often fixes small problems?",
+       "options": [
+        "Restart",
+        "Sleep",
+        "Lock"
+       ],
+       "answer": 0,
+       "explain": "Restart clears small faults by starting fresh."
+      }
+     ]
+    },
+    {
+     "title": "Using the keyboard and mouse",
+     "notes": "## The mouse\n- **Move** the mouse to move the pointer on the screen.\n- **Left click** once to choose something.\n- **Double click** (two quick clicks) to open a file or program.\n- **Right click** to open a menu of extra choices.\n- **Scroll wheel** moves a page up and down.\n\n## The touchpad\nOn a laptop, slide one finger to move the pointer and tap to click. Two fingers sliding scroll the page.\n\n## The keyboard\n- Letter keys, number keys and the **Space bar**.\n- **Shift** makes capital letters. **Caps Lock** keeps them on.\n- **Enter** starts a new line or confirms a choice. **Backspace** deletes the letter before the cursor.\n\n## Helpful shortcuts\n- **Ctrl + C** copy, **Ctrl + V** paste, **Ctrl + Z** undo.\n\n## If a mouse or keyboard is hard to use\nWindows has settings to slow the pointer, make it bigger, and let you press shortcut keys one at a time (Sticky Keys). Voice typing is also available. Ask INUA to explain any of these.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which key deletes the letter before the cursor?",
+       "options": [
+        "Enter",
+        "Backspace",
+        "Shift"
+       ],
+       "answer": 1,
+       "explain": "Backspace deletes backwards."
+      },
+      {
+       "type": "choice",
+       "q": "What does Ctrl + Z do?",
+       "options": [
+        "Undo the last action",
+        "Close the program",
+        "Print"
+       ],
+       "answer": 0,
+       "explain": "Ctrl + Z undoes the last thing you did."
+      },
+      {
+       "type": "practice",
+       "task": "Open any program that lets you type. Type your full name, make the first letter of each name a capital using Shift, then undo the last change with Ctrl + Z. Describe what happened.",
+       "model_answer": "You hold Shift while pressing a letter to make a capital. After Ctrl + Z the last change is reversed, so the most recent typing disappears."
+      }
+     ]
+    }
+   ],
+   "exam": [
+    {
+     "q": "Which are the four jobs of a computer?",
+     "options": [
+      "Typing, printing, copying, saving",
+      "Input, processing, output, storage",
+      "Hardware, software, mouse, screen"
+     ],
+     "answer": 1,
+     "explain": "Input, processing, output and storage."
+    },
+    {
+     "q": "What is software?",
+     "options": [
+      "The parts you can touch",
+      "A kind of cable",
+      "Programs that tell the hardware what to do"
+     ],
+     "answer": 2,
+     "explain": "Software is the programs; hardware is the physical parts."
+    },
+    {
+     "q": "Which part shows what the computer is doing?",
+     "options": [
+      "Monitor",
+      "Mouse",
+      "USB port"
+     ],
+     "answer": 0,
+     "explain": "The monitor is the screen."
+    },
+    {
+     "q": "Which one is the computer's short-term working space?",
+     "options": [
+      "Storage",
+      "RAM",
+      "Keyboard"
+     ],
+     "answer": 1,
+     "explain": "RAM holds what is open right now and is emptied when you switch off."
+    },
+    {
+     "q": "What unit is storage measured in?",
+     "options": [
+      "Gigabytes",
+      "Litres",
+      "Volts"
+     ],
+     "answer": 0,
+     "explain": "Storage is measured in GB or TB."
+    },
+    {
+     "q": "What is the safe way to shut down?",
+     "options": [
+      "Pull out the charger",
+      "Hold the power button",
+      "Save work, close programs, then use Shut down in the Start menu"
+     ],
+     "answer": 2,
+     "explain": "Forcing a shutdown can damage files."
+    },
+    {
+     "q": "What does a right click usually do?",
+     "options": [
+      "Opens a menu of extra choices",
+      "Deletes the file",
+      "Shuts down the computer"
+     ],
+     "answer": 0,
+     "explain": "Right click shows extra choices for what you clicked."
+    },
+    {
+     "q": "Which shortcut copies a selected file or text?",
+     "options": [
+      "Ctrl + V",
+      "Ctrl + C",
+      "Ctrl + Z"
+     ],
+     "answer": 1,
+     "explain": "Ctrl + C copies; Ctrl + V pastes."
+    }
+   ]
+  },
+  {
+   "title": "Files, folders and storage",
+   "summary": "How files are named and organised, how to copy, move and restore them, and how to keep them safe.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What files are",
+     "notes": "## A file holds one piece of work\nA letter, a photo, a song and a spreadsheet are each saved as a **file**.\n\n## File names and extensions\nEvery file name ends with an **extension**, a dot and a few letters that show the type.\n- **.docx** a Word document\n- **.xlsx** a spreadsheet\n- **.pdf** a document that looks the same on every device\n- **.jpg** or **.png** a picture\n- **.mp3** a song or recording\n- **.mp4** a video\n\n## File size\nFiles are measured in **KB**, **MB** and **GB**. A short letter is a few KB. A phone photo is a few MB. A long video can be several GB. Large files use more storage and more mobile data to send.\n\n## Choosing a good name\nUse a name that tells you what the file is, for example **CV-Amina-2026.docx**, not **final2.docx**.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which extension is a picture?",
+       "options": [
+        ".mp3",
+        ".png",
+        ".xlsx"
+       ],
+       "answer": 1,
+       "explain": ".png and .jpg are picture files."
+      },
+      {
+       "type": "practice",
+       "task": "Look at five files on your computer or phone. Write each file's extension and say what type of file it is.",
+       "model_answer": "For example: report.docx is a Word document, photo.jpg is a picture, song.mp3 is audio, budget.xlsx is a spreadsheet, form.pdf is a PDF document."
+      }
+     ]
+    },
+    {
+     "title": "Folders and organising",
+     "notes": "## What a folder is\nA folder is a container that groups files. Folders can contain other folders, which gives your files an ordered, tree-like shape.\n\n## A simple structure\nDocuments, with inside it: Work, School, Personal and Money. Start with a few clear folders. Too many small folders makes files harder to find.\n\n## Rules that help\n- Put each file in one place only.\n- Name folders by purpose, not by date alone.\n- Write dates as **2026-03-15** so files sort in order.\n- Tidy once a week for five minutes.\n\n## Creating a folder\nOpen the place where you want it, right-click an empty space, choose **New**, then **Folder**, and type its name.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which date style keeps files sorted in order?",
+       "options": [
+        "15 March",
+        "2026-03-15",
+        "Mar 15"
+       ],
+       "answer": 1,
+       "explain": "Year first, then month, then day, sorts correctly."
+      },
+      {
+       "type": "practice",
+       "task": "Plan a folder structure for your own documents with at least four folders. Write it down.",
+       "model_answer": "Example: Documents with Work, School, ID and certificates, Money. Each file has one clear home."
+      }
+     ]
+    },
+    {
+     "title": "Copy, cut, paste, rename and delete",
+     "notes": "## Copy and paste\nSelect the file, press **Ctrl + C**, open the new place, press **Ctrl + V**. Now there are two copies.\n\n## Cut and paste (move)\nSelect the file, press **Ctrl + X**, open the new place, press **Ctrl + V**. The file moves and the old one disappears.\n\n## Rename\nSelect the file and press **F2**, type the new name and press Enter. Do not change the extension.\n\n## Delete and the Recycle Bin\nDeleting sends a file to the **Recycle Bin**. Open the Recycle Bin, right-click the file and choose **Restore**. Emptying the Recycle Bin removes files for good.\n\n## Be careful\nNever delete files you do not recognise, especially in system folders. Ask someone you trust or ask INUA first.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which shortcuts move a file to a new folder?",
+       "options": [
+        "Ctrl + X then Ctrl + V",
+        "Ctrl + C only",
+        "Ctrl + Z"
+       ],
+       "answer": 0,
+       "explain": "Cut then paste moves the file."
+      },
+      {
+       "type": "choice",
+       "q": "How can you get back a file you deleted by mistake?",
+       "options": [
+        "It is always gone forever",
+        "Restore it from the Recycle Bin",
+        "Restart the computer"
+       ],
+       "answer": 1,
+       "explain": "As long as the Recycle Bin has not been emptied."
+      },
+      {
+       "type": "practice",
+       "task": "Create a folder named Practice. Create a text file in it, copy it, rename the copy, delete the original, then restore the original from the Recycle Bin. Describe each step.",
+       "model_answer": "Right-click, New, Folder, name Practice. Create a file. Ctrl+C then Ctrl+V to copy. F2 to rename. Delete the original. Open the Recycle Bin, right-click the file and choose Restore."
+      }
+     ]
+    },
+    {
+     "title": "Storage devices and backups",
+     "notes": "## Places to keep files\n- **Computer storage** (hard disk or SSD) is built in and fast.\n- **Flash drives and memory cards** are small and portable.\n- **External hard disks** hold a lot and are good for backups.\n- **Cloud storage** keeps files on the internet, for example Google Drive, so you can reach them from any device with your account.\n\n## Using a flash drive safely\nAlways use **Safely Remove Hardware** (or Eject) before pulling it out. Removing it too early can damage files.\n\n## Why backups matter\nComputers can be lost, stolen or break. A **backup** is a second copy of important files kept somewhere else.\n\n## A simple backup habit\nKeep important files in **two places**, for example the computer and a cloud account, and keep one copy **away from the computer**. Check your backup now and then by opening a file from it.\n\n## Watch out for viruses\nFlash drives from other people can carry viruses. Scan them with your security program before opening files.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What should you do before removing a flash drive?",
+       "options": [
+        "Just pull it out",
+        "Use Eject or Safely Remove",
+        "Restart the computer"
+       ],
+       "answer": 1,
+       "explain": "This stops files being damaged."
+      },
+      {
+       "type": "choice",
+       "q": "A backup is...",
+       "options": [
+        "A deleted file",
+        "A faster processor",
+        "A second copy kept somewhere else"
+       ],
+       "answer": 2,
+       "explain": "A backup protects you if the first copy is lost."
+      },
+      {
+       "type": "practice",
+       "task": "List your five most important files or photos and say where a second copy of each could be kept.",
+       "model_answer": "For example ID scan, CV, school certificates, family photos and business records, with second copies in a cloud account and on a flash drive stored at home."
+      }
+     ]
+    },
+    {
+     "title": "Finding your files",
+     "notes": "## Save with a clear place in mind\nWhen the **Save As** window opens, look at the folder name at the top before you click Save. Many lost files were saved in a place the user did not notice.\n\n## Search\nPress the **Windows key** and start typing the file name, or use the search box at the top of File Explorer.\n\n## Recent files\nMany programs show **Recent** files on their start screen. File Explorer also has a **Quick access** list.\n\n## Sorting\nIn File Explorer you can sort by **Name**, **Date modified** or **Size**. Sorting by date modified shows the file you changed last.\n\n## If you cannot find it\nSearch by part of the name, by type (for example **.pdf**) or by date. Check the Recycle Bin too.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "How can you see the file you changed last?",
+       "options": [
+        "Sort by Size",
+        "Sort by Date modified",
+        "Delete the others"
+       ],
+       "answer": 1,
+       "explain": "Date modified puts the newest changes first."
+      },
+      {
+       "type": "practice",
+       "task": "Search for a file on your computer using only part of its name. Write what you typed and what you found.",
+       "model_answer": "For example typing 'CV' shows files with CV in the name. Note the folder shown so you know where the file is."
+      }
+     ]
+    }
+   ],
+   "exam": [
+    {
+     "q": "What does the extension .pdf tell you?",
+     "options": [
+      "It is a song",
+      "It is a document that looks the same on every device",
+      "It is a folder"
+     ],
+     "answer": 1,
+     "explain": ".pdf is a portable document format."
+    },
+    {
+     "q": "Which file name is best?",
+     "options": [
+      "final2",
+      "new",
+      "CV-Amina-2026"
+     ],
+     "answer": 2,
+     "explain": "A clear name tells you what the file is."
+    },
+    {
+     "q": "What is a folder?",
+     "options": [
+      "A container that groups files",
+      "A kind of virus",
+      "A type of picture"
+     ],
+     "answer": 0,
+     "explain": "Folders hold files and other folders."
+    },
+    {
+     "q": "Which shortcut copies a file?",
+     "options": [
+      "Ctrl + X",
+      "Ctrl + C",
+      "Ctrl + Z"
+     ],
+     "answer": 1,
+     "explain": "Ctrl + C copies."
+    },
+    {
+     "q": "Where does a deleted file go first?",
+     "options": [
+      "The Recycle Bin",
+      "The monitor",
+      "A flash drive"
+     ],
+     "answer": 0,
+     "explain": "It stays in the Recycle Bin until it is emptied."
+    },
+    {
+     "q": "What is cloud storage?",
+     "options": [
+      "Files kept on the internet that you can reach from any device with your account",
+      "A weather program",
+      "A cable"
+     ],
+     "answer": 0,
+     "explain": "Examples include Google Drive."
+    },
+    {
+     "q": "What is a good backup habit?",
+     "options": [
+      "Keep one copy only",
+      "Keep important files in two places, one away from the computer",
+      "Never back up"
+     ],
+     "answer": 1,
+     "explain": "Two places protect you if one is lost."
+    },
+    {
+     "q": "What does sorting by Date modified show first?",
+     "options": [
+      "The biggest file",
+      "The file you changed most recently",
+      "The shortest name"
+     ],
+     "answer": 1,
+     "explain": "The newest changes come first."
+    }
+   ]
+  },
+  {
+   "title": "Windows desktop and settings",
+   "summary": "Finding your way around Windows and adjusting it to suit you, including accessibility settings.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "The desktop, taskbar and Start menu"
+    },
+    {
+     "title": "Windows and apps"
+    },
+    {
+     "title": "Settings and personalising"
+    },
+    {
+     "title": "Accessibility settings (text size, magnifier, narrator, sticky keys)"
+    },
+    {
+     "title": "Installing and removing programs"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Typing and keyboard skills",
+   "summary": "Typing correctly and quickly, and using voice typing.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Home row and posture"
+    },
+    {
+     "title": "Numbers and symbols"
+    },
+    {
+     "title": "Speed and accuracy practice"
+    },
+    {
+     "title": "Keyboard shortcuts"
+    },
+    {
+     "title": "Voice typing"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "The internet and web browsers",
+   "summary": "Getting online and searching safely.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What the internet is"
+    },
+    {
+     "title": "Wi-Fi, mobile data and costs"
+    },
+    {
+     "title": "Using a browser"
+    },
+    {
+     "title": "Searching well"
+    },
+    {
+     "title": "Judging if a website can be trusted"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Email and online communication",
+   "summary": "Setting up and using email and video calls.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Creating an email account"
+    },
+    {
+     "title": "Writing and sending emails"
+    },
+    {
+     "title": "Attachments"
+    },
+    {
+     "title": "Video calls and messaging"
+    },
+    {
+     "title": "Email manners and spam"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Word processing",
+   "summary": "Writing and formatting documents.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Typing and saving a document"
+    },
+    {
+     "title": "Formatting text"
+    },
+    {
+     "title": "Lists, tables and pictures"
+    },
+    {
+     "title": "Page layout and printing"
+    },
+    {
+     "title": "Writing a letter and a CV"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Spreadsheets",
+   "summary": "Using tables, formulas and charts.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Cells, rows and columns"
+    },
+    {
+     "title": "Entering and formatting data"
+    },
+    {
+     "title": "Simple formulas"
+    },
+    {
+     "title": "Sorting and filtering"
+    },
+    {
+     "title": "Charts"
+    },
+    {
+     "title": "A simple budget"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Presentations and PDFs",
+   "summary": "Making slides and working with PDF files.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Making slides"
+    },
+    {
+     "title": "Adding pictures and text"
+    },
+    {
+     "title": "Presenting"
+    },
+    {
+     "title": "Saving as PDF"
+    },
+    {
+     "title": "Filling and signing PDF forms"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Staying safe and keeping your computer healthy",
+   "summary": "Passwords, viruses, scams and updates.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Strong passwords and two-step login"
+    },
+    {
+     "title": "Viruses and security programs"
+    },
+    {
+     "title": "Scams and phishing"
+    },
+    {
+     "title": "Updates and backups"
+    },
+    {
+     "title": "Privacy"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Cloud storage and working together",
+   "summary": "Using online storage and shared documents.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Cloud storage accounts"
+    },
+    {
+     "title": "Uploading and sharing"
+    },
+    {
+     "title": "Shared documents"
+    },
+    {
+     "title": "Working on a document together"
+    },
+    {
+     "title": "Managing storage"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Capstone: office tasks project",
+   "summary": "Putting everything together in one practical project.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Plan the project"
+    },
+    {
+     "title": "Write a document"
+    },
+    {
+     "title": "Build a spreadsheet"
+    },
+    {
+     "title": "Make a presentation"
+    },
+    {
+     "title": "Email and share your work"
+    },
+    {
+     "title": "Final review"
+    }
+   ],
+   "exam": []
+  }
+ ]
+}

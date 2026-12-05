@@ -1,0 +1,468 @@
+{
+ "course": "Graphic Design",
+ "modules": [
+  {
+   "title": "Design foundations",
+   "summary": "Purpose and audience, layout, colour, type and images: the building blocks of every design.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Why design matters",
+     "notes": "## Design is communication\nGood design helps a person understand something quickly. A poster, a logo or a social media post all have a job to do.\n\n## Start with purpose and audience\nBefore you open any tool, answer two questions:\n- **What is the one thing this design must say?**\n- **Who is it for, and where will they see it?**\n\n## Examples\nA poster for a market day must be read from a distance. A product photo for WhatsApp must look clear on a small phone screen.\n\n## Design is problem solving\nDecorating is not the goal. Removing confusion is. If something does not help the message, take it out.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What should you decide first?",
+       "options": [
+        "The colours",
+        "What the design must say and who it is for",
+        "Which font is trendy"
+       ],
+       "answer": 1,
+       "explain": "Purpose and audience guide every other choice."
+      },
+      {
+       "type": "practice",
+       "task": "Choose a poster you have seen. Write what its one message is and who it is for.",
+       "model_answer": "A good answer states one clear message (for example 'Free health check on Saturday') and the audience (people in that neighbourhood)."
+      }
+     ]
+    },
+    {
+     "title": "Layout and space",
+     "notes": "## Hierarchy\nMake the most important thing the biggest or boldest. People should know where to look first, second and third.\n\n## Alignment\nLine things up on the same left edge or centre. Random placement looks messy.\n\n## Proximity\nPut related things close together and unrelated things apart.\n\n## White space\nEmpty space is not wasted space. It gives the eye a rest and makes the important parts stand out.\n\n## A simple check\nSquint at your design. The most important shapes should still be visible.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What is hierarchy?",
+       "options": [
+        "Making the most important thing stand out first",
+        "Using many fonts",
+        "Adding borders"
+       ],
+       "answer": 0,
+       "explain": "Hierarchy guides the eye in order of importance."
+      },
+      {
+       "type": "practice",
+       "task": "Sketch a poster for a school event with a headline, date, place and one picture. Mark which item is read first, second and third.",
+       "model_answer": "The headline is biggest and first, the date and place second, and the picture or small details third, all aligned to the same edge."
+      }
+     ]
+    },
+    {
+     "title": "Colour",
+     "notes": "## Choose few colours\nUse **two or three** colours. More colours make a design busy.\n\n## The colour wheel\nColours next to each other on the wheel feel calm together. Colours opposite each other stand out strongly.\n\n## Contrast\nText must stand out from its background. Black on white and white on dark blue are strong. Light grey on white is hard to read.\n\n## Accessible contrast\nFor normal text, aim for a contrast ratio of at least **4.5 to 1** between text and background. Free contrast checkers on the internet can test your colours. Never use colour alone to give meaning, such as red for wrong and green for right with no words.\n\n## Meaning\nColours carry feelings, but meanings vary between cultures. Test your choices with real people.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "How many main colours should a simple design use?",
+       "options": [
+        "Two or three",
+        "Ten",
+        "As many as possible"
+       ],
+       "answer": 0,
+       "explain": "Fewer colours keep the message clear."
+      },
+      {
+       "type": "choice",
+       "q": "Which text is easiest to read?",
+       "options": [
+        "Light grey on white",
+        "Black on white",
+        "Yellow on white"
+       ],
+       "answer": 1,
+       "explain": "High contrast helps everyone, especially people with low vision."
+      },
+      {
+       "type": "practice",
+       "task": "Pick two colours for a bakery logo. Say why they suit it and how you checked the text contrast.",
+       "model_answer": "For example a deep brown and a cream for warmth, with brown text on cream checked in a contrast checker for at least 4.5 to 1."
+      }
+     ]
+    },
+    {
+     "title": "Typography",
+     "notes": "## Fonts\n**Serif** fonts have small strokes on the letters and feel traditional. **Sans-serif** fonts are plain and clear on screens.\n\n## Keep it simple\nUse **no more than two** fonts in one design: one for headings and one for body text.\n\n## Size and spacing\nBody text needs to be large enough to read comfortably, and lines need space between them. Very long lines are tiring, so keep them to about 50 to 75 characters.\n\n## Alignment\nLeft-align paragraphs. Centre only short headings.\n\n## Avoid\nAll capitals for long text, very thin fonts, and decorative fonts for body text.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "How many fonts should one design use?",
+       "options": [
+        "No more than two",
+        "At least five",
+        "A new one for every line"
+       ],
+       "answer": 0,
+       "explain": "Two fonts keep a design tidy."
+      },
+      {
+       "type": "practice",
+       "task": "Write a heading and a short paragraph. Say which two fonts you would use and why.",
+       "model_answer": "For example a bold sans-serif for the heading and a plain sans-serif for the paragraph, left-aligned with comfortable spacing."
+      }
+     ]
+    },
+    {
+     "title": "Images and file formats",
+     "notes": "## Formats\n- **PNG:** sharp images and logos, supports a see-through background.\n- **JPG:** photos, smaller files.\n- **SVG:** shapes that stay sharp at any size, good for logos.\n- **PDF:** documents and print.\n\n## Resolution\nScreens need smaller images than print. A common guide is about 72 pixels per inch for screens and 300 for print. A small image stretched big looks blurry.\n\n## Free images\nTake your own photos where you can. If you use images from free websites, read the licence and follow it.\n\n## Describe your images\nAdd a short description (alt text) so people who use screen readers know what a picture shows.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which format suits a logo that must stay sharp at any size?",
+       "options": [
+        "JPG",
+        "SVG",
+        "MP3"
+       ],
+       "answer": 1,
+       "explain": "SVG is made of shapes, not pixels."
+      },
+      {
+       "type": "practice",
+       "task": "Choose one picture and write a one-sentence description for someone who cannot see it.",
+       "model_answer": "A good description says what matters in the picture, for example 'A woman in a green apron arranging loaves on a wooden shelf'."
+      }
+     ]
+    }
+   ],
+   "exam": [
+    {
+     "q": "What should come first when starting a design?",
+     "options": [
+      "Choosing fonts",
+      "Knowing the message and the audience",
+      "Adding effects"
+     ],
+     "answer": 1,
+     "explain": "Purpose guides every choice."
+    },
+    {
+     "q": "What does white space do?",
+     "options": [
+      "Wastes paper",
+      "Helps important things stand out",
+      "Makes text smaller"
+     ],
+     "answer": 1,
+     "explain": "Space gives the eye a rest."
+    },
+    {
+     "q": "What does alignment mean?",
+     "options": [
+      "Lining things up on a common edge or centre",
+      "Using bright colours",
+      "Adding borders"
+     ],
+     "answer": 0,
+     "explain": "Alignment makes a layout tidy."
+    },
+    {
+     "q": "Which is the best approach to colour?",
+     "options": [
+      "Use as many as possible",
+      "Use two or three and check contrast",
+      "Use only red"
+     ],
+     "answer": 1,
+     "explain": "Few colours with good contrast read best."
+    },
+    {
+     "q": "What contrast ratio is a good minimum for normal text?",
+     "options": [
+      "4.5 to 1",
+      "1 to 1",
+      "2 to 1"
+     ],
+     "answer": 0,
+     "explain": "4.5 to 1 is a widely used accessibility guide."
+    },
+    {
+     "q": "How many fonts should one design use?",
+     "options": [
+      "No more than two",
+      "Six",
+      "One per word"
+     ],
+     "answer": 0,
+     "explain": "Too many fonts look messy."
+    },
+    {
+     "q": "Which format is best for photos with small file size?",
+     "options": [
+      "JPG",
+      "SVG",
+      "DOCX"
+     ],
+     "answer": 0,
+     "explain": "JPG is common for photos."
+    },
+    {
+     "q": "Why add a description to an image?",
+     "options": [
+      "So screen reader users know what it shows",
+      "To make the file bigger",
+      "It is required to print"
+     ],
+     "answer": 0,
+     "explain": "Alt text makes images accessible."
+    }
+   ]
+  },
+  {
+   "title": "Canva essentials",
+   "summary": "Making designs with a free tool.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Account and templates"
+    },
+    {
+     "title": "Text and fonts"
+    },
+    {
+     "title": "Images and elements"
+    },
+    {
+     "title": "Brand kit"
+    },
+    {
+     "title": "Exporting files"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Logos and brand identity",
+   "summary": "Simple logos and brand rules.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "What makes a good logo"
+    },
+    {
+     "title": "Sketching ideas"
+    },
+    {
+     "title": "Making a logo"
+    },
+    {
+     "title": "Colour and type rules"
+    },
+    {
+     "title": "Logo files and use"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Social media graphics",
+   "summary": "Posts, stories and covers.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Sizes for each platform"
+    },
+    {
+     "title": "Layouts for posts"
+    },
+    {
+     "title": "Carousels and stories"
+    },
+    {
+     "title": "Consistent style"
+    },
+    {
+     "title": "Accessible graphics"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Posters, flyers and print",
+   "summary": "Designs for print.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Poster layout"
+    },
+    {
+     "title": "Flyers and brochures"
+    },
+    {
+     "title": "Bleed and margins"
+    },
+    {
+     "title": "Print-ready files"
+    },
+    {
+     "title": "Working with a printer"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Photo editing basics",
+   "summary": "Improving photos.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Cropping and straightening"
+    },
+    {
+     "title": "Brightness and colour"
+    },
+    {
+     "title": "Removing backgrounds"
+    },
+    {
+     "title": "Retouching basics"
+    },
+    {
+     "title": "Exporting for web and print"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Typography in depth",
+   "summary": "Making text work.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Type families"
+    },
+    {
+     "title": "Pairing fonts"
+    },
+    {
+     "title": "Spacing and rhythm"
+    },
+    {
+     "title": "Hierarchy with type"
+    },
+    {
+     "title": "Readable layouts"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Colour in depth and accessibility",
+   "summary": "Using colour well.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Colour models"
+    },
+    {
+     "title": "Palettes"
+    },
+    {
+     "title": "Contrast testing"
+    },
+    {
+     "title": "Colour and meaning"
+    },
+    {
+     "title": "Colour blindness"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Vector design basics",
+   "summary": "Drawing shapes with free software.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Vector versus pixels"
+    },
+    {
+     "title": "Shapes and paths"
+    },
+    {
+     "title": "Colour and gradients"
+    },
+    {
+     "title": "Text to shapes"
+    },
+    {
+     "title": "Exporting"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Layout for documents and brochures",
+   "summary": "Designing pages.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Grids"
+    },
+    {
+     "title": "Columns and margins"
+    },
+    {
+     "title": "Headings and lists"
+    },
+    {
+     "title": "Images in layouts"
+    },
+    {
+     "title": "Multi-page documents"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Building a portfolio",
+   "summary": "Showing your best work.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Choosing projects"
+    },
+    {
+     "title": "Case studies"
+    },
+    {
+     "title": "Online portfolio"
+    },
+    {
+     "title": "Getting feedback"
+    },
+    {
+     "title": "Updating"
+    }
+   ],
+   "exam": []
+  },
+  {
+   "title": "Working with clients",
+   "summary": "Briefs, feedback and delivery.",
+   "pass_mark": 70,
+   "topics": [
+    {
+     "title": "Understanding a brief"
+    },
+    {
+     "title": "Quotes and contracts"
+    },
+    {
+     "title": "Presenting work"
+    },
+    {
+     "title": "Handling feedback"
+    },
+    {
+     "title": "Delivery and files"
+    }
+   ],
+   "exam": []
+  }
+ ]
+}
