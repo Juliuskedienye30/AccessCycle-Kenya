@@ -3,10 +3,11 @@ from unittest.mock import patch
 from app import create_app
 from app.extensions import db
 from app.models import User, Job
+
 def png():
     import io
     from PIL import Image
-    b = io.BytesIO(); Image.new("RGB", (4, 4)).save(b, "PNG"); b.seek(0); return b
+    b=io.BytesIO(); Image.new("RGB",(4,4)).save(b,"PNG"); b.seek(0); return b
 
 class T(unittest.TestCase):
     def setUp(s): s.app=create_app({"SQLALCHEMY_DATABASE_URI":"sqlite://","TESTING":True}); s.c=s.app.test_client()
@@ -15,6 +16,11 @@ class T(unittest.TestCase):
     def test_auth_required(s): s.assertEqual(s.c.get("/api/jobs").status_code,401)
     def test_bad_register(s): s.assertEqual(s.c.post("/api/auth/register",json={"email":"x","password":"1"}).status_code,400); s.assertEqual(s.c.post("/api/auth/register",json={"email":"a@x.org","password":"password123","role":"admin"}).status_code,400)
     def test_login(s): s.reg(); s.assertEqual(s.c.post("/api/auth/login",json={"email":"a@x.org","password":"bad"}).status_code,401); s.assertEqual(s.c.post("/api/auth/login",json={"email":"a@x.org","password":"password123"}).status_code,200)
+    def test_profile_account_details(s):
+        h=s.reg()
+        r=s.c.put("/api/profile",json={"name":" Amina ","skills":["Communication"]},headers=h)
+        s.assertEqual(r.status_code,200); s.assertEqual(r.json["name"],"Amina"); s.assertEqual(r.json["email"],"a@x.org")
+        s.assertEqual(r.json["skills"],["Communication"]); s.assertNotIn("profile",r.json)
     def test_admin_forbidden(s): h=s.reg(); s.assertEqual(s.c.get("/api/admin/users",headers=h).status_code,403)
     def test_match_gap_to_lesson_to_skill(s):
         from app.models import Lesson

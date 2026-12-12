@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { useMe } from '../context/AuthContext.jsx';
 
 /** Shared signed-in layout: sidebar on desktop, fixed bottom navigation on small screens, no footer. */
-export default function Frame({ links, children, extra, signOutOnMobile }) {
+export default function Frame({ links, children, extra }) {
   const { logout } = useMe();
   const items = links.map((l) => <NavLink key={l.to} to={l.to} end={l.end}>{l.label}</NavLink>);
   return (
@@ -15,8 +15,8 @@ export default function Frame({ links, children, extra, signOutOnMobile }) {
       </nav>
       <main id="main" tabIndex={-1}>{children}</main>
       <nav className="bot" aria-label="Quick">
-        {items}
-        {signOutOnMobile && <button className="chip" onClick={logout}>Sign out</button>}
+        <div className="bot-links">{items}</div>
+        <button className="chip bot-signout" onClick={logout}>Sign out</button>
       </nav>
       {extra}
     </div>

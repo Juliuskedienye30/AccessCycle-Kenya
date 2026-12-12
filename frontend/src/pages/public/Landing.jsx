@@ -12,7 +12,7 @@ const MODES = [
 ];
 
 const OUTCOMES = [
-  ['🎓', 'Learn', 'Short lessons and deeper modules with exercises, exams and certificates that anyone can verify online.', '/images/learn-online.jpg', 'A woman studying at a laptop and taking notes.'],
+  ['🎓', 'Learn', 'Short lessons and deeper modules with exercises, exams and certificates that anyone can verify online.', '/images/learn-workshop.webp', 'A facilitator helps three learners work together around a laptop in a classroom.'],
   ['💼', 'Work', 'Jobs ranked by your skills, the gap explained, a CV built only from what you tell INUA, interview practice, and an application you confirm yourself.', '/images/work-disability-support.jpg', 'A wheelchair user working at a computer workstation with a headset.'],
   ['🚀', 'Grow', 'Answer six simple questions and get a business plan with a 30-day action list.', '/images/grow-small-business.jpg', 'A woman planning work in a notebook beside her laptop.'],
 ];

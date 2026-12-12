@@ -28,7 +28,6 @@ def _lesson_values(d):
 def admin_users():
     return jsonify(users=[{"id": u.id, "email": u.email, "role": u.role, "active": u.active, "created": u.created_at.date().isoformat() if u.created_at else None} for u in User.query.order_by(User.id)])
 
-
 @bp.post("/api/admin/users/<int:uid>/active")
 @auth("admin")
 def set_active(uid):

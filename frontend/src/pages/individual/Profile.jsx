@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { api } from '../../api/client.js';
 import { SK } from '../../constants.js';
 import { useMe } from '../../context/AuthContext.jsx';
@@ -24,7 +23,7 @@ export default function Profile() {
   return (
     <>
       <h1>Profile</h1>
-      <NameForm />
+      <AccountDetails />
       <PreferencesForm />
       <section className="card" aria-labelledby="skills-h">
         <h2 id="skills-h">Your skills</h2>
@@ -34,32 +33,38 @@ export default function Profile() {
         </div>
         <p role="status">{message}</p>
       </section>
-      <div className="row">
-        <Link className="btn o" to="/app/cv">My CV</Link>
-        <Link className="btn o" to="/app/interview">Interview practice</Link>
-      </div>
       <AccountSecurity />
     </>
   );
 }
 
-function NameForm() {
+function AccountDetails() {
   const { me, reload } = useMe();
   const [name, setName] = useState(me.name || '');
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
   async function save(event) {
     event.preventDefault();
+    setMessage('');
+    setError('');
     try {
       await api('/api/profile', { method: 'PUT', body: { name } });
       await reload();
       setMessage('Saved.');
-    } catch (e) { setMessage(e.message); }
+    } catch (e) { setError(e.message); }
   }
+
   return (
-    <form className="card" onSubmit={save}>
-      <label htmlFor="pname">Your name (shown on certificates and to employers you apply to)</label>
-      <input id="pname" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-      <p><button className="btn o">Save name</button> <span role="status">{message}</span></p>
-    </form>
+    <section className="card" aria-labelledby="account-details-heading">
+      <h2 id="account-details-heading">Account details</h2>
+      <p><b>Account email:</b> {me.email}</p>
+      <form onSubmit={save}>
+        <label htmlFor="pname">Your name (shown on certificates)</label>
+        <input id="pname" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={120} />
+        <p><button className="btn">Save name</button> <span role="status">{message}</span></p>
+        {error && <p className="err" role="alert">{error}</p>}
+      </form>
+    </section>
   );
 }

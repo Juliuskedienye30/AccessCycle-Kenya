@@ -12,7 +12,6 @@ from ..security import auth
 
 bp = Blueprint("curriculum", __name__)
 
-
 # ---------------------------------------------------------------- content loader
 def load_content(directory):
     """Load course JSON files into the database. Safe to run again: modules and topics are matched by position,

@@ -2,9 +2,9 @@
 Accessible AI companion for learning, jobs and small business. Flask + SQLAlchemy backend, React + Vite frontend.
 
 ## Run locally
-    cd backend && python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-    python -m unittest discover -s tests      # 18 tests
-    python app.py                             # API :5000 (seeds 8 jobs, 5 courses)
+    cd backend && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+    python -m unittest discover -s tests      # 79 tests
+    flask --app run                                # API :5000
     cd ../frontend && npm ci && cp .env.example .env && npm run dev   # :5173
 Make an admin: register normally, then `cd backend && flask --app run grant-admin you@example.org`.
 
@@ -37,7 +37,7 @@ Every AI call receives only what that feature needs, and failures never produce 
     backend/app/{models,services,routes,ai,security.py,seed.py}   data / logic / HTTP / AI kept apart
     frontend/src/{layouts,pages/{public,individual,employer,admin},components,hooks,context,api,styles,tests}
     docs/  .github/workflows/ci.yml  frontend/e2e/screenshots.py
-Tests: `cd backend && python -m unittest discover -s tests` (72) and `cd frontend && npm test` (30).
+Tests: `cd backend && python -m unittest discover -s tests` (79) and `cd frontend && npm test` (40).
 
 ## Layout
 Public pages: sticky top navbar (collapses to a Menu button under 760px) and a footer. Signed-in app: left sidebar on desktop, fixed 5-item bottom nav on mobile, no footer; floating "Ask INUA" companion (panel on desktop, bottom sheet on mobile, Esc closes). Employer and Admin get a role-specific sidebar and no companion.

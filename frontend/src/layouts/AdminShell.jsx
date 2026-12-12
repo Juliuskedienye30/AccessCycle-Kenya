@@ -19,7 +19,7 @@ const LINKS = [
 
 export default function AdminShell() {
   return (
-    <Frame links={LINKS} signOutOnMobile>
+    <Frame links={LINKS}>
       <Routes>
         <Route index element={<Dashboard />} />
         <Route path="users" element={<Users />} />

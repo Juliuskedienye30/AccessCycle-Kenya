@@ -51,7 +51,7 @@ describe('Landing page', () => {
     const images = screen.getAllByRole('img');
     expect(images.map((image) => image.getAttribute('src'))).toEqual([
       '/images/landing-sign-language-learning.webp',
-      '/images/learn-online.jpg',
+      '/images/learn-workshop.webp',
       '/images/work-disability-support.jpg',
       '/images/grow-small-business.jpg',
     ]);

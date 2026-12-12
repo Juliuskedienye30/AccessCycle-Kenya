@@ -56,7 +56,7 @@ def create_app(cfg=None):
     def finish(resp):
         resp.headers.update({
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
-            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; connect-src 'self'; frame-ancestors 'none'", "Cache-Control": "no-store",
             "X-Request-ID": getattr(g, "request_id", "-"),
         })
         if production:

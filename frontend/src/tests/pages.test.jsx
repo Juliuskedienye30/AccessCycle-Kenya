@@ -1,5 +1,5 @@
 import React from 'react';
-import {render,screen,fireEvent} from '@testing-library/react';
+import {render,screen,fireEvent,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import {describe,it,expect,vi,beforeEach} from 'vitest';
 import {Ctx} from '../context/AuthContext.jsx';
@@ -7,12 +7,15 @@ import Frame from '../layouts/Frame.jsx';
 import CandidateCard from '../components/employer/CandidateCard.jsx';
 import Assist from '../components/Assist.jsx';
 import Home from '../pages/individual/Home.jsx';
+import Profile from '../pages/individual/Profile.jsx';
 import * as client from '../api/client.js';
 const applicant={application_id:1,job:'Shop Helper',candidate:'Amina',skills:['Data entry'],match:'1/2',gap:['Communication'],status:'submitted',note:null,contact:null};
 describe('Frame',()=>{
- it('renders the same links in the sidebar and the mobile bottom navigation',()=>{
+ it('renders navigation links and makes sign-out available on mobile',()=>{
   render(<MemoryRouter><Ctx.Provider value={{logout:()=>{}}}><Frame links={[{to:'/app',label:'Home',end:true},{to:'/app/work',label:'Work'}]}><p>content</p></Frame></Ctx.Provider></MemoryRouter>);
   expect(screen.getAllByText('Work')).toHaveLength(2);expect(screen.getByLabelText('Main')).toBeTruthy();expect(screen.getByLabelText('Quick')).toBeTruthy();
+  expect(screen.getByRole('navigation',{name:'Quick'}).querySelector('.bot-links').querySelectorAll('a')).toHaveLength(2);
+  expect(within(screen.getByRole('navigation',{name:'Quick'})).getByRole('button',{name:'Sign out'})).toBeTruthy();
  });
 });
 describe('CandidateCard',()=>{
@@ -47,5 +50,20 @@ describe('Home goal handoff',()=>{
   expect(screen.getByLabelText('Tell INUA what you need').value).toBe('Help me start a business');
   expect(sessionStorage.getItem('inua_goal')).toBeNull();
   await screen.findByText(/Nothing in progress yet/);
+ });
+});
+describe('Profile',()=>{
+ beforeEach(()=>vi.restoreAllMocks());
+ it('shows account details and keeps skills editable without unrelated profile fields',async()=>{
+  const reload=vi.fn();
+  const spy=vi.spyOn(client,'api').mockResolvedValue({});
+  render(<MemoryRouter><Ctx.Provider value={{me:{email:'learner@example.org',name:'Amina',skills:['Customer service'],prefs:{}},reload,logout:vi.fn()}}><Profile/></Ctx.Provider></MemoryRouter>);
+  expect(screen.getByText('learner@example.org')).toBeTruthy();
+  expect(screen.getByLabelText('Your name (shown on certificates)').value).toBe('Amina');
+  expect(screen.queryByLabelText(/headline|location|about|profile photo/i)).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Data entry'}));
+  expect(await screen.findByText('Saved.')).toBeTruthy();
+  expect(spy).toHaveBeenCalledWith('/api/profile',{method:'PUT',body:{skills:['Customer service','Data entry']}});
+  expect(reload).toHaveBeenCalled();
  });
 });

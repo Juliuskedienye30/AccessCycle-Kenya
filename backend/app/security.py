@@ -13,10 +13,10 @@ def serializer():
     return URLSafeTimedSerializer(current_app.config["SECRET_KEY"])
 
 
+
 def issue_token(user):
     """Signed token carrying the user id and token_version. Bumping token_version revokes every token."""
     return serializer().dumps({"id": user.id, "v": user.token_version})
-
 
 def auth(*roles):
     def decorator(view):
