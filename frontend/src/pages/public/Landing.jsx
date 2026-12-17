@@ -64,24 +64,16 @@ export default function Landing() {
             </form>
             <p className="note">Free to use. INUA never asks for your disability.{!me && <> Already have an account? <Link to="/login">Sign in</Link></>}</p>
           </div>
-          <figure className="phone" aria-label="Example of an INUA conversation">
-            <div className="bubble user">I need a remote job.</div>
-            <div className="bubble ai"><b>Best match: Remote Customer Support Agent</b><br />You have 3 of 4 skills. Gap: CRM tools.<br />Next step: the Computer Basics course.</div>
-            <div className="row"><span className="tag">🔊 Read aloud</span><span className="tag">Simplify</span><span className="tag">Kiswahili</span></div>
-            <figcaption className="note">Example of how INUA responds.</figcaption>
+          <figure className="hero-visual">
+            <Picture slot="hero" loading="eager" />
           </figure>
         </div>
       </section>
 
       <section className="section" aria-labelledby="modes-h">
         <div className="container">
-          <div className="split">
-            <div>
-              <h2 id="modes-h">Works the way you do</h2>
-              <p className="section-lead">Choose a mode with one tap, then fine-tune. Your choices change the whole app and the AI.</p>
-            </div>
-            <Picture slot="adapt" />
-          </div>
+          <h2 id="modes-h">Works the way you do</h2>
+          <p className="section-lead">Choose a mode with one tap, then fine-tune. Your choices change the whole app and the AI.</p>
           <div className="grid">
             {MODES.map(([icon, title, text]) => (
               <article className="card feature" key={title}><p className="icon" aria-hidden="true">{icon}</p><h3>{title}</h3><p>{text}</p></article>

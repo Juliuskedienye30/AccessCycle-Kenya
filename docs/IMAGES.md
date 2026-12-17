@@ -1,12 +1,11 @@
 # Adding your own pictures
-All pictures are listed in **`frontend/src/images.js`** and stored in **`frontend/public/images/`**. The site already looks finished with the included artwork; replace pieces whenever you like.
+All pictures are listed in **`frontend/src/images.js`** and stored in **`frontend/public/images/`**. The landing page uses the original INUA photos alongside the included artwork.
 
 ## Where pictures appear
 | Slot | Where | Suggested size | Default |
 |---|---|---|---|
-| `adapt` | Landing: "Works the way you do" | 1280 x 800, landscape | illustration |
-| `learn`, `work`, `grow` | Landing: the three outcome cards | 1280 x 800 | illustrations |
-| screenshots (`SCREENS`) | Landing: "See it in action" | phone screenshots, about 490 x 1055 | real screens |
+| `hero` | Landing: hero photo | 611 x 407 | sign-language learning photo |
+| `learn`, `work`, `grow` | Landing: the three outcome cards | 3:2 landscape | learning, work and business photos |
 | `employers` | Landing: employer band | 1280 x 800 | illustration |
 | `community` | Landing: wide photo band under the first section | 1600 x 700 | **off**: add a photo, then set `enabled: true` |
 | `welcome` | Above the sign-in and sign-up forms | 1200 x 750 | **off** |

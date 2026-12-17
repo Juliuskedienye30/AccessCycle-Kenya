@@ -16,7 +16,8 @@ describe('picture slots',()=>{
  });
 });
 describe('Picture',()=>{
- it('renders an enabled slot as decorative when alt is empty',()=>{const {container}=render(<Picture slot="learn"/>);const img=container.querySelector('img');expect(img.getAttribute('alt')).toBe('');expect(img.getAttribute('width')).toBe('640')});
+ it('renders an enabled photo with informative alt text and lazy loading by default',()=>{const {container}=render(<Picture slot="learn"/>);const img=container.querySelector('img');expect(img.getAttribute('alt')).toMatch(/facilitator helps three learners/);expect(img.getAttribute('loading')).toBe('lazy')});
+ it('allows the hero photo to load eagerly',()=>{const {container}=render(<Picture slot="hero" loading="eager"/>);expect(container.querySelector('img').getAttribute('loading')).toBe('eager')});
  it('renders nothing for a disabled slot',()=>{const {container}=render(<Picture slot="community"/>);expect(container.querySelector('img')).toBeNull()});
  it('disappears instead of showing a broken image when the file fails to load',()=>{const {container}=render(<Picture slot="work"/>);fireEvent.error(container.querySelector('img'));expect(container.querySelector('img')).toBeNull()});
 });
