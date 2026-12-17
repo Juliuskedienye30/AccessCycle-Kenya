@@ -67,5 +67,3 @@ All `/api/*` routes except health, register, login, forgot, reset and certificat
 | GET | `/api/learning/plan` | learning.plan |
 | GET,PUT | `/api/profile` | profile.profile |
 | DELETE | `/api/profile` | profile.delete_account |
-
-`PUT /api/profile` accepts optional editable profile details under `profile`: `headline` (100 characters), `location` (100), `about` (500), and `avatar` (a PNG, JPEG or WebP data URL, sanitized and stored as JPEG). Send an empty `avatar` string to remove the photo. The profile endpoint returns the current user's details; profile photos and accessibility preferences are not included in employer application data.

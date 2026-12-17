@@ -14,7 +14,7 @@ export default function Course() {
         const passed = c.modules.filter((m) => m.passed).length;
         return (
           <>
-            <Link to="/app/learn">← All courses</Link>
+            <Link className="backlink" to="/app/learn">← All courses</Link>
             <h1>{c.title}</h1>
             <div className="card">
               <p><b>{c.modules.length} modules</b> · {written} ready to study · {passed} passed</p>

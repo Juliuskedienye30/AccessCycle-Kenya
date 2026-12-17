@@ -17,4 +17,10 @@
 Skip link, landmarks, labelled inputs, aria-live results, visible 3px focus ring, 48px targets, Escape closes the companion, reduced-motion and dark-mode support, no sideways scrolling at the widths tested (360 to 1440px on core pages), friendly error screen.
 
 ## Not done
-Screen-reader testing (NVDA, VoiceOver, TalkBack), a measured colour-contrast audit, Kiswahili interface text, captions or transcripts (no audio or video content exists), sign-language support of any kind, testing with disabled users.
+Screen-reader testing (NVDA, VoiceOver, TalkBack), Kiswahili interface text, captions or transcripts (no audio or video content exists), sign-language support of any kind, testing with disabled users.
+
+## Measured so far
+Automated checks for sideways scrolling, tap-target size and text contrast (light, dark, high contrast) pass on every screen tested: see docs/RESPONSIVE_AUDIT.md. This is not a substitute for testing with disabled users and screen readers.
+
+## axe-core rule check
+`frontend/e2e/axe_audit.py` runs axe-core (WCAG 2.0, 2.1, 2.2 AA and best-practice rules) on 35 pages: all public pages, every learner page, every employer page and every admin page. Result of the last run: **0 violations**. Automated rules catch roughly a third of accessibility problems; the rest needs people and assistive technology.

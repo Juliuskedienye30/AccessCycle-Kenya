@@ -1,68 +1,154 @@
 import React, { useState } from 'react';
+import {
+  BookOpen, Captions, Check, Eye, Hand, Headphones, Image, Keyboard,
+  Mic, MousePointerClick, Type, Volume2,
+} from 'lucide-react';
 import { api } from '../api/client.js';
 import { useMe } from '../context/AuthContext.jsx';
 
-const PRESETS = [
-  ['Listening mode', 'Answers are read aloud, in short steps', { audio_enabled: true, output_mode: 'audio', text_to_speech: true, step_by_step: true }],
-  ['Easy reading mode', 'Simple words, bigger text, fewer items', { simple_language: true, large_text: true, step_by_step: true, reduce_scrolling: true }],
-  ['Fewer taps mode', 'Speak instead of typing, less scrolling', { speech_to_text: true, input_mode: 'speaking', reduce_typing: true, reduce_scrolling: true }],
+const MODES = [
+  {
+    name: 'Listening mode',
+    description: 'Answers can be read aloud, with clear steps.',
+    Icon: Headphones,
+    values: { audio_enabled: true, text_to_speech: true, output_mode: 'audio', step_by_step: true },
+    active: (prefs) => prefs.output_mode === 'audio' || prefs.audio_enabled,
+  },
+  {
+    name: 'Easy reading mode',
+    description: 'Use simpler language, larger text and less scrolling.',
+    Icon: BookOpen,
+    values: { simple_language: true, large_text: true, step_by_step: true, reduce_scrolling: true },
+    active: (prefs) => prefs.simple_language && prefs.large_text,
+  },
+  {
+    name: 'Fewer taps mode',
+    description: 'Use speech input and reduce typing and scrolling.',
+    Icon: Mic,
+    values: { speech_to_text: true, input_mode: 'speaking', reduce_typing: true, reduce_scrolling: true },
+    active: (prefs) => prefs.speech_to_text || prefs.input_mode === 'speaking',
+  },
 ];
 
-// [key, label, extra values saved together with the toggle]
-const TOGGLES = [
-  ['audio_enabled', 'I prefer listening', (on) => ({ output_mode: on ? 'audio' : 'text' })],
-  ['speech_to_text', 'I prefer speaking to typing', (on) => ({ input_mode: on ? 'speaking' : 'typing' })],
-  ['simple_language', 'Simple explanations'],
-  ['large_text', 'Larger text'],
-  ['high_contrast', 'High contrast'],
-  ['reduce_typing', 'Reduce typing'],
-  ['reduce_scrolling', 'Reduce scrolling (show fewer items at a time)'],
-  ['step_by_step', 'Step-by-step guidance'],
-  ['image_description', 'Describe images for me'],
-  ['captions', 'Show captions for audio'],
-  ['keyboard_navigation', 'I use the keyboard'],
-  ['sign_language_mode', 'I use sign language'],
+const PREFERENCES = [
+  { key: 'audio_enabled', label: 'Prefer listening', Icon: Volume2, enabled: (prefs) => prefs.audio_enabled || prefs.output_mode === 'audio', values: (on) => ({ text_to_speech: on, output_mode: on ? 'audio' : 'text' }) },
+  { key: 'speech_to_text', label: 'Prefer speaking to typing', Icon: Mic, enabled: (prefs) => prefs.speech_to_text || prefs.input_mode === 'speaking', values: (on) => ({ input_mode: on ? 'speaking' : 'typing' }) },
+  { key: 'simple_language', label: 'Simple explanations', Icon: BookOpen },
+  { key: 'large_text', label: 'Larger text', Icon: Type },
+  { key: 'high_contrast', label: 'High contrast', Icon: Eye },
+  { key: 'reduce_typing', label: 'Reduce typing', Icon: MousePointerClick },
+  { key: 'reduce_scrolling', label: 'Reduce scrolling', Icon: Hand },
+  { key: 'step_by_step', label: 'Step-by-step guidance', Icon: Check },
+  { key: 'image_description', label: 'Describe images', Icon: Image },
+  { key: 'captions', label: 'Captions for audio', Icon: Captions },
+  { key: 'keyboard_navigation', label: 'Keyboard navigation', Icon: Keyboard },
+  { key: 'sign_language_mode', label: 'Sign-language preference', Icon: Hand },
 ];
 
-/** "How would you like INUA to work for you?" Preferences are saved immediately and applied across the app and the AI. */
+/** Preferences are saved through the existing accessibility API and applied across the app. */
 export default function PreferencesForm() {
   const { me, reload } = useMe();
   const prefs = me.prefs || {};
   const [error, setError] = useState('');
+  const [status, setStatus] = useState('');
+  const [saving, setSaving] = useState(false);
 
   async function save(values) {
     setError('');
+    setStatus('');
+    setSaving(true);
     try {
       await api('/api/accessibility', { method: 'PUT', body: values });
       await reload();
-    } catch (e) {
-      setError(e.message);
+      setStatus('Preferences saved.');
+    } catch (saveError) {
+      setError(saveError.message);
+    } finally {
+      setSaving(false);
     }
   }
 
+  function togglePreference(preference) {
+    const enabled = !Boolean(prefs[preference.key]);
+    return save({
+      [preference.key]: enabled,
+      ...(preference.values ? preference.values(enabled) : {}),
+    });
+  }
+
   return (
-    <section className="card" aria-labelledby="pref-h">
-      <h2 id="pref-h">How would you like INUA to work for you?</h2>
-      <p className="note">These are preferences, not labels. You can change them at any time.</p>
-      <h3>Quick start: choose a mode</h3>
-      <div className="row">
-        {PRESETS.map(([name, hint, values]) => (
-          <button key={name} className="btn o" onClick={() => save(values)} title={hint}>{name}<br /><small>{hint}</small></button>
-        ))}
+    <section className="profile-card profile-preferences" aria-labelledby="preferences-heading">
+      <div className="profile-section-heading">
+        <span className="profile-icon-tile"><Hand size={20} aria-hidden="true" /></span>
+        <div>
+          <h2 id="preferences-heading">Accessibility &amp; experience</h2>
+          <p>Choose how you want INUA to work for you.</p>
+        </div>
+        {status && <span className="profile-saved"><Check size={14} aria-hidden="true" /> Saved</span>}
       </div>
-      <h3>Fine-tune</h3>
-      <div className="row">
-        {TOGGLES.map(([key, label, extra]) => (
-          <button key={key} className="chip" aria-pressed={!!prefs[key]} onClick={() => save({ [key]: !prefs[key], ...(extra ? extra(!prefs[key]) : {}) })}>{label}</button>
-        ))}
+
+      <div className="profile-mode-grid" aria-label="Quick experience modes">
+        {MODES.map(({ name, description, Icon, values, active }) => {
+          const selected = Boolean(active(prefs));
+          return (
+            <button
+              type="button"
+              key={name}
+              className={selected ? 'profile-mode-card selected' : 'profile-mode-card'}
+              aria-pressed={selected}
+              onClick={() => save(values)}
+              disabled={saving}
+            >
+              <span className="profile-mode-icon"><Icon size={25} aria-hidden="true" /></span>
+              {selected && <span className="profile-mode-check"><Check size={13} aria-hidden="true" /></span>}
+              <strong>{name}</strong>
+              <span>{description}</span>
+              {selected && <small>Selected</small>}
+            </button>
+          );
+        })}
       </div>
-      <label htmlFor="lang">Language</label>
-      <select id="lang" value={prefs.language || 'en'} onChange={(e) => save({ language: e.target.value })}>
-        <option value="en">English</option>
-        <option value="sw">Kiswahili (AI replies; the menus stay in English)</option>
-      </select>
-      {prefs.sign_language_mode && <p className="note">No verified Kenyan Sign Language resources are available yet, so INUA offers captions, text and read-aloud instead. It does not translate sign language.</p>}
-      <p role="alert" className="err">{error}</p>
+
+      <div className="profile-preference-details">
+        <h3>Fine-tune your experience</h3>
+        <div className="profile-preference-grid">
+          {PREFERENCES.map(({ key, label, Icon, enabled, values }) => {
+            const selected = Boolean(enabled ? enabled(prefs) : prefs[key]);
+            return (
+              <button
+                type="button"
+                key={key}
+                className={selected ? 'profile-preference-toggle active' : 'profile-preference-toggle'}
+                aria-pressed={selected}
+                onClick={() => togglePreference({ key, values })}
+                disabled={saving}
+              >
+                <Icon size={15} aria-hidden="true" />
+                <span>{label}</span>
+                <span className="profile-toggle-indicator" aria-hidden="true">{selected ? <Check size={12} /> : null}</span>
+              </button>
+            );
+          })}
+        </div>
+        <label className="profile-language">
+          <span>Language</span>
+          <select
+            value={prefs.language || 'en'}
+            onChange={(event) => save({ language: event.target.value })}
+            disabled={saving}
+          >
+            <option value="en">English</option>
+            <option value="sw">Kiswahili (AI replies; menus stay in English)</option>
+          </select>
+        </label>
+      </div>
+      {prefs.sign_language_mode && (
+        <p className="profile-preference-note">
+          Sign-language translation is not available yet. INUA can use text, captions and read-aloud.
+        </p>
+      )}
+      {error && <p className="profile-error" role="alert">{error}</p>}
+      <p className="sr" role="status" aria-live="polite">{status}</p>
     </section>
   );
 }

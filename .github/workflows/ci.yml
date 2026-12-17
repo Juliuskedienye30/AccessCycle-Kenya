@@ -16,5 +16,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 20}
+        with: {node-version: 22}
       - run: cd frontend && npm ci && npm test && npm run build
+  docker-smoke:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the production stack with throw-away secrets
+        run: |
+          printf "DOMAIN=localhost\nPOSTGRES_PASSWORD=ci-password-0123456789abcdef\nSECRET_KEY=ci-secret-key-0123456789abcdef0123456789abcdef\nSEED_SAMPLE_JOBS=1\n" > .env
+          docker compose up -d --build --wait --wait-timeout 180
+      - name: The site and the API answer through Caddy
+        run: |
+          curl -fsk https://localhost/api/health | grep '"status":"ok"'
+          curl -fsk https://localhost/ | grep -i "<title>"
+      - name: Show logs if anything failed
+        if: failure()
+        run: docker compose logs --no-color | tail -200

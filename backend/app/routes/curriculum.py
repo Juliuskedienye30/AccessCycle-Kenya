@@ -12,6 +12,7 @@ from ..security import auth
 
 bp = Blueprint("curriculum", __name__)
 
+
 # ---------------------------------------------------------------- content loader
 def load_content(directory):
     """Load course JSON files into the database. Safe to run again: modules and topics are matched by position,
@@ -23,9 +24,8 @@ def load_content(directory):
         data = json.load(open(os.path.join(directory, name), encoding="utf-8"))
         course = Course.query.filter_by(title=data["course"]).first()
         if not course:
-            course = Course(title=data["course"], grants=data.get("grants", []))
-            db.session.add(course)
-            db.session.flush()
+            report.append(f"{name}: course '{data['course']}' not found, skipped")
+            continue
         existing = {m.position: m for m in Module.query.filter_by(course_id=course.id)}
         for mpos, mdata in enumerate(data["modules"]):
             module = existing.pop(mpos, None) or Module(course_id=course.id, position=mpos)

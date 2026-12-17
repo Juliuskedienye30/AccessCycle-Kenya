@@ -4,7 +4,7 @@ import useLoad from '../../hooks/useLoad.js';
 import State from '../../components/State.jsx';
 import CVSummary from '../../components/CVSummary.jsx';
 
-const CORE = { role: 'What type of work are you looking for?', experience: 'Tell me about your experience, paid or unpaid.', education: 'What have you studied?', name: 'What name should the CV show?' };
+const CORE = { role: 'What type of work are you looking for?', experience: 'Tell me about your experience, paid or unpaid.', education: 'What have you studied?' };
 const OPTIONAL = { projects: 'Projects you have completed (optional)', certifications: 'Certificates or training (optional)' };
 const NONE = 'I don’t have this information yet.';
 

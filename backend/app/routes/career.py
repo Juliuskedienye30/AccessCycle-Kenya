@@ -18,7 +18,7 @@ bp = Blueprint("career", __name__)
 def cv():
     if request.method == "PUT":
         d = request.get_json(silent=True) or {}
-        keys = ("name", "role", "experience", "education", "projects", "certifications")
+        keys = ("role", "experience", "education", "projects", "certifications")
         g.user.cv = {**(g.user.cv or {}), **{k: str(d[k])[:2000] for k in keys if k in d}}
         db.session.commit()
     return jsonify(build_cv(g.user))

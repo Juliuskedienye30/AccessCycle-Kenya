@@ -1,0 +1,13 @@
+{
+  "name": "INUA AI",
+  "short_name": "INUA",
+  "description": "An accessible AI companion for learning, work and enterprise.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0b6b4f",
+  "icons": [
+    {"src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

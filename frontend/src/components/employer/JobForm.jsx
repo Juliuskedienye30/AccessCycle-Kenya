@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { api } from '../../api/client.js';
 
-const EMPTY = { title: '', skills: '', location: '', mode: 'remote', experience_level: 'entry', category: '', deadline: '', description: '', requirements: '', accessibility_details: '' };
+const EMPTY = { title: '', skills: '', location: '', mode: 'remote', experience_level: 'entry', category: '', deadline: '', description: '', requirements: '' };
 
 /** Create or edit a job. "Improve with AI" only rewrites the wording; the employer reviews and publishes. */
 export default function JobForm({ initial, onSubmit, submitLabel = 'Save job' }) {
@@ -53,9 +53,6 @@ export default function JobForm({ initial, onSubmit, submitLabel = 'Save job' })
       <p><button type="button" className="btn o" onClick={improve} disabled={f.description.trim().length < 10}>✦ Improve wording with AI</button></p>
       <label htmlFor="jr">Requirements</label>
       <textarea id="jr" rows={3} value={f.requirements} onChange={set('requirements')} />
-      <label htmlFor="ja">Workplace accessibility information (optional)</label>
-      <textarea id="ja" rows={3} value={f.accessibility_details} onChange={set('accessibility_details')} placeholder="For example: step-free entrance, accessible restroom, or flexible interview format" />
-      <p className="note">Describe verified features only. Applicants see this as employer-reported until an admin reviews it.</p>
       <label htmlFor="jdl">Application deadline</label>
       <input id="jdl" type="date" value={f.deadline} onChange={set('deadline')} />
       <p><button className="btn">{submitLabel}</button></p>

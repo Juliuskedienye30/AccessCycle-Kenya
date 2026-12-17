@@ -1,6 +1,5 @@
 """Application factory: configuration, security headers, logging, health check, error handling, CLI."""
 import logging
-import json
 import os
 import time
 import uuid
@@ -19,12 +18,20 @@ from .seed import seed
 migrate = Migrate()
 
 
+def _database_url(url):
+    """Always name the PostgreSQL driver we ship (psycopg2). Newer SQLAlchemy would otherwise look for a different one,
+    and some hosts still hand out the old "postgres://" scheme."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
+    return url
+
+
 def create_app(cfg=None):
     app = Flask(__name__)
     production = os.getenv("APP_ENV") == "production"
     db_url = os.getenv("DATABASE_URL", "sqlite:///inua.db")
-    if db_url.startswith("postgres://"):  # some hosts still hand out the old scheme
-        db_url = db_url.replace("postgres://", "postgresql://", 1)
+    db_url = _database_url(db_url)
     app.config.update({
         "SQLALCHEMY_DATABASE_URI": db_url,
         "SECRET_KEY": os.getenv("SECRET_KEY", "dev-only"),
@@ -33,6 +40,9 @@ def create_app(cfg=None):
         "AUTO_CREATE_DB": os.getenv("AUTO_CREATE_DB", "0" if production else "1") == "1",
         **(cfg or {}),
     })
+    test_db = os.getenv("TEST_DATABASE_URL")     # lets the whole test suite run against PostgreSQL: TEST_DATABASE_URL=postgresql://...
+    if app.config.get("TESTING") and test_db:
+        app.config["SQLALCHEMY_DATABASE_URI"] = _database_url(test_db)
     if production and (app.config["SECRET_KEY"] in ("dev-only", "change-me") or len(app.config["SECRET_KEY"]) < 32):
         raise RuntimeError("Set SECRET_KEY to a random value of at least 32 characters in production")
 
@@ -56,7 +66,7 @@ def create_app(cfg=None):
     def finish(resp):
         resp.headers.update({
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
-            "Content-Security-Policy": "default-src 'none'; connect-src 'self'; frame-ancestors 'none'", "Cache-Control": "no-store",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", "Cache-Control": "no-store",
             "X-Request-ID": getattr(g, "request_id", "-"),
         })
         if production:
@@ -96,9 +106,10 @@ def create_app(cfg=None):
         click.echo("Done")
 
     @app.cli.command("seed")
-    def seed_command():
-        """Insert sample jobs and courses if the database is empty."""
-        seed()
+    @click.option("--sample-jobs/--no-sample-jobs", default=None, help="Add flagged sample jobs (default: yes outside production, no in production).")
+    def seed_command(sample_jobs):
+        """Insert the courses, and optionally flagged sample jobs for staging and training."""
+        seed(sample_jobs)
         click.echo("Seeded")
 
     @app.cli.command("seed-demo")
@@ -118,24 +129,10 @@ def create_app(cfg=None):
         for line in load_content(os.path.join(os.path.dirname(app.root_path), "content")):
             click.echo(line)
 
-    @app.cli.command("import-partner-jobs")
-    @click.argument("path", type=click.Path(exists=True, dir_okay=False, readable=True))
-    def import_partner_jobs_command(path):
-        """Import an authorized partner feed JSON export; imported jobs need admin approval."""
-        try:
-            with open(path, encoding="utf-8") as feed_file:
-                data = json.load(feed_file)
-        except json.JSONDecodeError as exc:
-            raise click.ClickException(f"Invalid feed JSON: {exc.msg}") from exc
-        from .services.job_feed import import_partner_feed
-        try:
-            report = import_partner_feed(data)
-        except ValueError as exc:
-            raise click.ClickException(str(exc)) from exc
-        click.echo(f"Created {report['created']}, updated {report['updated']}, unchanged {report['unchanged']} partner jobs.")
-
     if app.config["AUTO_CREATE_DB"]:
         with app.app_context():
+            if app.config.get("TESTING") and test_db:
+                db.drop_all()                        # every test starts from an empty PostgreSQL schema
             db.create_all()
             seed()
             content = os.path.join(os.path.dirname(app.root_path), "content")

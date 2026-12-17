@@ -15,36 +15,13 @@ def configured():
     return bool(os.getenv("AI_API_KEY") and os.getenv("AI_MODEL"))
 
 
-def _http_error_detail(error):
-    """Extract a safe provider error message without leaking the configured API key."""
-    detail = ""
-    try:
-        body = error.read()
-        if isinstance(body, bytes):
-            body = body.decode("utf-8", errors="replace")
-        try:
-            payload = json.loads(body)
-            detail = payload.get("error", {}).get("message", "") if isinstance(payload, dict) else ""
-        except json.JSONDecodeError:
-            detail = body
-    except Exception:
-        detail = getattr(error, "reason", "")
-    detail = detail or getattr(error, "reason", "") or ""
-    api_key = os.getenv("AI_API_KEY")
-    if api_key:
-        detail = detail.replace(api_key, "[redacted]")
-    return detail.strip()
-
-
 def _post(body, timeout=30, attempts=2):
     """POST to /chat/completions. Retries once on network errors, 429 and 5xx. Returns parsed JSON or None."""
     base = os.getenv("AI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     for attempt in range(attempts):
         try:
             req = urllib.request.Request(base + "/chat/completions", json.dumps(body).encode(),
-                                         {"Content-Type": "application/json",
-                                          "Authorization": "Bearer " + os.getenv("AI_API_KEY", ""),
-                                          "User-Agent": "INUA-AI/1.0"})
+                                         {"Content-Type": "application/json", "Authorization": "Bearer " + os.getenv("AI_API_KEY", "")})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.load(resp)
         except urllib.error.HTTPError as e:

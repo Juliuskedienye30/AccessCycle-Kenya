@@ -37,15 +37,15 @@ def upgrade():
         batch_op.add_column(sa.Column('requirements', sa.Text(), nullable=True))
         batch_op.add_column(sa.Column('experience_level', sa.String(length=30), nullable=True))
         batch_op.add_column(sa.Column('category', sa.String(length=40), nullable=True))
-        batch_op.add_column(sa.Column('closed', sa.Boolean(), server_default=sa.text('0'), nullable=False))
+        batch_op.add_column(sa.Column('closed', sa.Boolean(), server_default=sa.false(), nullable=False))
 
     with op.batch_alter_table('lesson', schema=None) as batch_op:
         batch_op.add_column(sa.Column('position', sa.Integer(), nullable=True))
 
     with op.batch_alter_table('user', schema=None) as batch_op:
         batch_op.add_column(sa.Column('company', sa.JSON(), nullable=True))
-        batch_op.add_column(sa.Column('active', sa.Boolean(), server_default=sa.text('1'), nullable=False))
-        batch_op.add_column(sa.Column('verified', sa.Boolean(), server_default=sa.text('0'), nullable=False))
+        batch_op.add_column(sa.Column('active', sa.Boolean(), server_default=sa.true(), nullable=False))
+        batch_op.add_column(sa.Column('verified', sa.Boolean(), server_default=sa.false(), nullable=False))
 
     # ### end Alembic commands ###
 

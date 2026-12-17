@@ -32,8 +32,7 @@ def _clean_job(d):
         return None, "Invalid work mode or experience level"
     text = lambda k, n: str(d.get(k, ""))[:n]
     return dict(title=title, skills=[s.strip()[:60] for s in skills], mode=mode, experience_level=level, location=text("location", 120), description=text("description", 4000),
-                requirements=text("requirements", 4000), category=text("category", 40), deadline=text("deadline", 20),
-                accessibility_details=text("accessibility_details", 2000).strip()), None
+                requirements=text("requirements", 4000), category=text("category", 40), deadline=text("deadline", 20)), None
 
 
 def _own_job(jid):
@@ -72,7 +71,7 @@ def my_jobs():
 @auth("employer")
 def my_job(jid):
     j = _own_job(jid)
-    data = {k: getattr(j, k) for k in ("id", "title", "location", "mode", "skills", "description", "requirements", "experience_level", "category", "deadline", "approved", "closed", "accessibility_details")}
+    data = {k: getattr(j, k) for k in ("id", "title", "location", "mode", "skills", "description", "requirements", "experience_level", "category", "deadline", "approved", "closed")}
     return jsonify(job=data, applicants=[_applicant(a) for a in Application.query.filter_by(job_id=j.id)])
 
 
@@ -83,12 +82,8 @@ def edit_job(jid):
     values, error = _clean_job(request.get_json(silent=True) or {})
     if error:
         return jsonify(error=error), 400
-    accessibility_changed = j.accessibility_details != values["accessibility_details"]
     for k, v in values.items():
         setattr(j, k, v)
-    if accessibility_changed:
-        j.accessibility_verified = False
-        j.accessibility_evidence = None
     j.approved = g.user.verified          # edited listings are reviewed again unless the employer is verified
     db.session.commit()
     return jsonify(status="published" if j.approved else "pending admin approval")

@@ -1,13 +1,9 @@
-#!/usr/bin/env bash
-# Run from the project root; copy backups off-server and periodically test a restore.
-set -euo pipefail
-
+#!/bin/sh
+# Daily database backup. Run from the project folder; schedule with cron, e.g.:  0 2 * * * cd /opt/inua && sh scripts/backup.sh
+# Copy the files in ./backups to a DIFFERENT machine or storage account too, and practise a restore (see DEPLOYMENT.md).
+set -e
 mkdir -p backups
-file="backups/inua-$(date +%Y-%m-%d-%H%M%S).sql.gz"
-temporary="${file}.tmp"
-trap 'rm -f -- "$temporary"' EXIT
-
-docker compose exec -T db pg_dump -U inua -d inua | gzip -n > "$temporary"
-mv -- "$temporary" "$file"
-find backups -type f -name 'inua-*.sql.gz' -mtime +14 -delete
-printf 'Backup written: %s (%s)\n' "$file" "$(du -h "$file" | cut -f1)"
+FILE="backups/inua-$(date +%Y-%m-%d-%H%M).sql.gz"
+docker compose exec -T db pg_dump -U inua inua | gzip > "$FILE"
+echo "Backup written: $FILE ($(du -h "$FILE" | cut -f1))"
+find backups -name 'inua-*.sql.gz' -mtime +14 -delete

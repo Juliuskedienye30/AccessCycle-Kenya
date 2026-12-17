@@ -26,7 +26,7 @@ def upgrade():
     sa.Column('summary', sa.Text(), nullable=True),
     sa.Column('pass_mark', sa.Integer(), nullable=True),
     sa.Column('exam', sa.JSON(), nullable=True),
-    sa.Column('available', sa.Boolean(), server_default=sa.text('0'), nullable=False),
+    sa.Column('available', sa.Boolean(), server_default=sa.false(), nullable=False),
     sa.ForeignKeyConstraint(['course_id'], ['course.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
@@ -65,7 +65,7 @@ def upgrade():
     sa.Column('user_id', sa.Integer(), nullable=True),
     sa.Column('topic_id', sa.Integer(), nullable=True),
     sa.Column('checks', sa.JSON(), nullable=True),
-    sa.Column('completed', sa.Boolean(), server_default=sa.text('0'), nullable=False),
+    sa.Column('completed', sa.Boolean(), server_default=sa.false(), nullable=False),
     sa.ForeignKeyConstraint(['topic_id'], ['topic.id'], ),
     sa.ForeignKeyConstraint(['user_id'], ['user.id'], ),
     sa.PrimaryKeyConstraint('id')

@@ -80,7 +80,7 @@ function TopicView({ tid }) {
     <State s={data} retry={retry}>
       {(t) => (
         <>
-          <Link to={`/app/learn/course/${t.course_id}`}>← Module {t.module.position}: {t.module.title}</Link>
+          <Link className="backlink" to={`/app/learn/course/${t.course_id}`}>← Module {t.module.position}: {t.module.title}</Link>
           <h1>{t.title}</h1>
           <div className="card">
             <Markdown source={t.notes} />

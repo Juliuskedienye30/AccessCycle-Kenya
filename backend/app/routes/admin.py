@@ -28,6 +28,7 @@ def _lesson_values(d):
 def admin_users():
     return jsonify(users=[{"id": u.id, "email": u.email, "role": u.role, "active": u.active, "created": u.created_at.date().isoformat() if u.created_at else None} for u in User.query.order_by(User.id)])
 
+
 @bp.post("/api/admin/users/<int:uid>/active")
 @auth("admin")
 def set_active(uid):
@@ -60,10 +61,7 @@ def verify_employer(uid):
 @bp.get("/api/admin/jobs")
 @auth("admin")
 def admin_jobs():
-    return jsonify(jobs=[{"id": j.id, "title": j.title, "employer": j.employer, "approved": j.approved, "closed": j.closed,
-                          "source_type": j.source_type, "source_name": j.source_name, "source_url": j.source_url,
-                          "accessibility_details": j.accessibility_details or "", "accessibility_verified": j.accessibility_verified,
-                          "reports": Report.query.filter_by(job_id=j.id, status="open").count()} for j in Job.query.order_by(Job.approved, Job.id)])
+    return jsonify(jobs=[{"id": j.id, "title": j.title, "employer": j.employer, "approved": j.approved, "closed": j.closed, "sample": j.sample, "reports": Report.query.filter_by(job_id=j.id, status="open").count()} for j in Job.query.order_by(Job.approved, Job.id)])
 
 
 @bp.post("/api/admin/jobs/<int:jid>/approve")
@@ -78,26 +76,6 @@ def approve(jid):
 @auth("admin")
 def unpublish(jid):
     db.get_or_404(Job, jid).approved = False
-    db.session.commit()
-    return jsonify(ok=True)
-
-
-@bp.post("/api/admin/jobs/<int:jid>/accessibility")
-@auth("admin")
-def verify_job_accessibility(jid):
-    job = db.get_or_404(Job, jid)
-    data = request.get_json(silent=True) or {}
-    verified = data.get("verified")
-    evidence = data.get("evidence", "")
-    if not isinstance(verified, bool):
-        return jsonify(error="verified must be true or false"), 400
-    if not isinstance(evidence, str):
-        return jsonify(error="evidence must be text"), 400
-    evidence = evidence.strip()[:2000]
-    if verified and (not job.accessibility_details or len(evidence) < 10):
-        return jsonify(error="Add reported accessibility details and a verification note of at least 10 characters"), 400
-    job.accessibility_verified = verified
-    job.accessibility_evidence = evidence if verified else None
     db.session.commit()
     return jsonify(ok=True)
 
@@ -184,3 +162,15 @@ def admin_stats():
     from sqlalchemy import func
     return jsonify(users=dict(db.session.query(User.role, func.count()).group_by(User.role).all()), jobs=Job.query.count(), published=Job.query.filter_by(approved=True, closed=False).count(),
                    applications=Application.query.count(), lessons_completed=Progress.query.count(), open_reports=Report.query.filter_by(status="open").count())
+
+
+@bp.delete("/api/admin/jobs/sample")
+@auth("admin")
+def remove_sample_jobs():
+    """Delete every sample listing (for example when a staging system becomes the real one). Real jobs are never touched."""
+    ids = [j.id for j in Job.query.filter_by(sample=True)]
+    Report.query.filter(Report.job_id.in_(ids)).delete(synchronize_session=False)
+    Application.query.filter(Application.job_id.in_(ids)).delete(synchronize_session=False)
+    Job.query.filter(Job.id.in_(ids)).delete(synchronize_session=False)
+    db.session.commit()
+    return jsonify(removed=len(ids))

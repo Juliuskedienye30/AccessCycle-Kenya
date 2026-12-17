@@ -1,64 +1,35 @@
-# INUA AI — Learn. Work. Grow.
-Accessible AI companion for learning, jobs and small business. Flask + SQLAlchemy backend, React + Vite frontend.
+# INUA AI: Learn. Work. Grow.
+An accessible AI companion for persons with disabilities. People say what they want (a job, a skill, a business). INUA adapts to how they like to communicate, then guides them through deep courses with exams and certificates, job matching, a truthful CV, interview practice and a business plan. They stay in control: nothing is sent without their confirmation.
 
-## Run locally
-    cd backend && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-    python -m unittest discover -s tests      # 79 tests
-    flask --app run                                # API :5000
-    cd ../frontend && npm ci && cp .env.example .env && npm run dev   # :5173
-Make an admin: register normally, then `cd backend && flask --app run grant-admin you@example.org`.
+**Stack:** React + Vite, Flask + SQLAlchemy, PostgreSQL (SQLite for development), Caddy, Docker. Optional AI through any OpenAI-compatible provider.
 
-## Production
-Set `APP_ENV=production`, strong `SECRET_KEY`, `POSTGRES_PASSWORD`, `CORS_ORIGINS` (frontend origin), `VITE_API_URL` (public API URL), then `docker compose up --build`. The backend refuses to start with the default secret in production. Apply Alembic migrations with `AUTO_CREATE_DB=0 flask --app run db upgrade` from `backend/` when deploying schema changes.
+## Run it on your computer
+    cd backend && python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+    python run.py                                   # API on :5000, creates the database, adds courses and labelled sample jobs
+    cd ../frontend && npm ci && cp .env.example .env && npm run dev      # website on :5173
+Optional demo accounts for presentations: `cd backend && flask --app run seed-demo` (password is printed).
+Make an administrator: register, then `flask --app run grant-admin you@example.org`.
 
-## AI
-Optional. Set `AI_API_KEY`, `AI_MODEL` (and `AI_VISION_MODEL` for images, `AI_BASE_URL` for any OpenAI-compatible provider). Without them: jobs, matching, lessons, CV, business plan and rule-based interview feedback still work; simplify, translate and poster analysis return a clear "unavailable" message. Nothing is fabricated.
+## Put it on the internet
+Read **DEPLOYMENT.md**, then **docs/LAUNCH_CHECKLIST.md**. In short: `.env.production.example` to `.env`, `python3 scripts/check_env.py`, `docker compose up -d --build`.
 
-## Safety rules in code
-CV uses only user-provided facts and lists what is missing. Applications need explicit confirmation. Employers see skills and match only, never accessibility preferences. Disability is never a ranking input. Sign-language translation is not implemented.
+## What is inside
+- `backend/app/`: models, services (matching, CV, interview, learning), routes (one file per area), `ai/` (tool-calling agent, provider), security, uploads, migrations in `backend/migrations`.
+- `backend/content/`: the 5 courses as JSON (60 modules planned, 8 fully written). See docs/CURRICULUM.md.
+- `frontend/src/`: layouts, pages (public, learner, employer, admin), components, voice commands, picture slots (`images.js`). Pictures live in `frontend/public/images` (docs/IMAGES.md).
+- `deploy/Caddyfile`, `docker-compose.yml`, `scripts/` (secrets, environment check, backup, restore).
 
-## How the AI agent works
-With `AI_API_KEY` + `AI_MODEL` set (any OpenAI-compatible provider with function calling), `/api/ai/chat` runs a tool-calling agent (`backend/app/ai/agent.py`). The model decides which tools to call: `get_profile`, `search_jobs`, `explain_match`, `recommend_course`, `add_skills`, `save_cv_fields`, `get_cv`, `evaluate_answer`, `save_business_answers`, `suggest_next`. Tools read and write real data; the model writes the conversation, asks one question at a time, extracts skills, CV facts and business answers from what the user says, adapts language and wording, and picks the single next step shown in the UI. Capped at 5 tool steps per message. There is deliberately no apply tool: applying always needs the user's checkbox and button.
-If the provider is missing or fails, deterministic rules handle known requests (marked `mode: rules`) and open questions return a clear unavailable message. Tested with a scripted local model server (backend/tests/fake_llm.py); NOT yet tested against a live model, so run a real conversation before launch.
+## Checks
+    cd backend && python -m unittest discover -s tests                     # 74 tests (SQLite)
+    TEST_DATABASE_URL=postgresql://user:pw@host/db python -m unittest discover -s tests   # the same on PostgreSQL
+    cd frontend && npm test && npm run build                              # 34 tests
+Responsive, tap-target and contrast audits: `frontend/e2e/`, results in docs/RESPONSIVE_AUDIT.md.
 
-## Where AI is used (and what happens when it is off)
-| Feature | With AI provider | Without provider |
-|---|---|---|
-| Companion chat | Answers open questions using your profile | Job, learning, CV, interview and business requests still route from your real data; open questions show "temporarily unavailable" |
-| Job explanation | Rewrites the match in your language and simple-wording preference | Built from profile + job data (labelled) |
-| Job assistance | Summarizes listings, drafts cover letters from user-provided facts, suggests accessibility questions | Clear unavailable message |
-| Lesson Simplify / Kiswahili / English / Example | Works | Clear unavailable message |
-| Job poster image | Vision reads the text, then INUA matches skills and recommends a lesson | Clear failure message, no fake result |
-| CV summary draft | Uses ONLY your supplied facts | Unavailable message |
-| Interview feedback | Rule-based scores plus an AI strength and improvement note | Scores only |
-Every AI call receives only what that feature needs, and failures never produce invented content.
+## How the AI behaves
+With `AI_API_KEY` and `AI_MODEL` set, a tool-using agent chooses among a fixed set of safe functions (docs/AI_TOOLS.md). It cannot apply for jobs, decline anyone or delete anything. Without a key, or if the provider fails, plain rules answer known requests and the app says plainly when AI is unavailable. It never invents output. Details: docs/AI_SAFETY.md.
 
-## Project structure
-    backend/app/{models,services,routes,ai,security.py,seed.py}   data / logic / HTTP / AI kept apart
-    frontend/src/{layouts,pages/{public,individual,employer,admin},components,hooks,context,api,styles,tests}
-    docs/  .github/workflows/ci.yml  frontend/e2e/screenshots.py
-Tests: `cd backend && python -m unittest discover -s tests` (79) and `cd frontend && npm test` (40).
+## Honest status
+Built and tested: everything above. Not done: sign-language translation (not claimed), Kiswahili menus (AI replies can be Kiswahili), 52 of 60 course modules still to be written, employer-candidate messaging, email verification at sign-up, two-factor sign-in, an independent security review, testing with disabled users and screen readers. See docs/SECURITY.md and docs/ACCESSIBILITY.md.
 
-## Layout
-Public pages: sticky top navbar (collapses to a Menu button under 760px) and a footer. Signed-in app: left sidebar on desktop, fixed 5-item bottom nav on mobile, no footer; floating "Ask INUA" companion (panel on desktop, bottom sheet on mobile, Esc closes). Employer and Admin get a role-specific sidebar and no companion.
-
-## Implemented / limits
-Implemented: auth+roles, preferences applied (large text, contrast, simple lessons), goal-first home, companion with voice/read-aloud/image upload, learn, work+matching+gap, CV, interview, business plan, apply, employer, admin.
-Not implemented: Kiswahili interface text (AI replies need provider), AI-written CV/interview feedback, formal screen-reader audit.
-
-Partner job feeds use an authorized, provider-independent JSON import; there is no provider connector or automatic scraping. Jobs require admin approval, accessibility claims are shown as reported until verified, and partner applications stay on the original posting. See [docs/JOB_FEEDS.md](docs/JOB_FEEDS.md).
-
-## Roles and pages
-The public landing page now introduces INUA’s learning, work and business support, includes a goal-first start flow, and adapts its layout for phones and desktops.
-Public: `/`, `/how-it-works`, `/accessibility`, `/privacy`, `/contact`, `/login`, `/register`, `/forgot`, `/reset`.
-Individual (`/app/*`): welcome (preferences), Home, Learn (goal-based path, lessons), Work (14 jobs, matching, apply with review, report), CV, Interview (job-specific), Grow, Profile.
-Employer (`/employer/*`): Jobs, post/edit/close job with AI wording help, Candidates (skills only), Company.
-Admin (`/admin/*`): Overview, Users, Employers, Jobs, Learning editor, Reports.
-Not built: employer-candidate messaging, admin platform settings, CV file export beyond text/print.
-
-## Demo and competition
-`flask --app run load-content && flask --app run seed-demo` creates learner, employer and admin demo accounts (password printed). It refuses to run in production. See docs/COMPETITION_KIT.md and docs/HACKATHON_DEMO.md.
-New: hands-free voice commands, one-tap experience modes, verifiable course certificates (`/verify/<code>`), name on profile.
-
-## Production notes
-See DEPLOYMENT.md and docs/SECURITY.md. Migrations live in backend/migrations (Alembic). The backend has rate limiting, revocable tokens, password reset by email (needs SMTP), account deletion, upload hardening, per-user AI quotas, request logging, a health endpoint and security headers. Read the 'Known gaps' list before launching.
+## Documents
+DEPLOYMENT.md, docs/LAUNCH_CHECKLIST.md, docs/SECURITY.md, docs/ACCESSIBILITY.md, docs/RESPONSIVE_AUDIT.md, docs/AI_SAFETY.md, docs/AI_TOOLS.md, docs/ARCHITECTURE.md, docs/CURRICULUM.md, docs/IMAGES.md, docs/API.md, docs/DATABASE_SCHEMA.md, docs/COMPETITION_KIT.md, docs/HACKATHON_DEMO.md.

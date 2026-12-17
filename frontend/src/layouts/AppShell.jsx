@@ -33,7 +33,7 @@ export default function AppShell() {
   const { pathname } = useLocation();
   if (!me.prefs?.onboarded && !pathname.endsWith('/welcome')) return <Navigate to="/app/welcome" replace />;
   return (
-    <Frame links={LINKS} extra={<Companion />}>
+    <Frame links={LINKS} extra={<Companion />} wide={pathname === '/app/profile'}>
       <VoiceCommandButton />
       <Routes>
         <Route index element={<Home />} />

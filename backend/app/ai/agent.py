@@ -25,7 +25,7 @@ def add_skills(u, a):
     new = [_s(s, 60) for s in a.get("skills", []) if isinstance(s, str)][:10]
     u.skills = list(dict.fromkeys([*(u.skills or []), *new])); db.session.commit(); return {"skills": u.skills}
 def save_cv_fields(u, a):
-    u.cv = {**(u.cv or {}), **{k: _s(a[k]) for k in ("name", "role", "experience", "education", "projects", "certifications") if k in a}}; db.session.commit(); return build_cv(u)
+    u.cv = {**(u.cv or {}), **{k: _s(a[k]) for k in ("role", "experience", "education", "projects", "certifications") if k in a}}; db.session.commit(); return build_cv(u)
 def get_cv(u, a): return build_cv(u)
 def evaluate_answer(u, a):
     t = _s(a.get("answer", "")).strip()
@@ -48,7 +48,7 @@ REG = {
  "explain_match": (explain_match, _t("explain_match", "Match, gap and next step for one job.", {"job_id": {"type": "integer"}}, ["job_id"])),
  "recommend_course": (recommend_course, _t("recommend_course", "Find the course that teaches a missing skill.", {"skill": STR}, ["skill"])),
  "add_skills": (add_skills, _t("add_skills", "Add skills the user explicitly said they have. Never add skills they did not state.", {"skills": {"type": "array", "items": STR}}, ["skills"])),
- "save_cv_fields": (save_cv_fields, _t("save_cv_fields", "Save CV facts exactly as the user provided them.", {k: STR for k in ("name", "role", "experience", "education", "projects", "certifications")})),
+ "save_cv_fields": (save_cv_fields, _t("save_cv_fields", "Save CV facts exactly as the user provided them. The CV name comes from the user's profile.", {k: STR for k in ("role", "experience", "education", "projects", "certifications")})),
  "get_cv": (get_cv, _t("get_cv", "Get the current CV and what is still missing.")),
  "evaluate_answer": (evaluate_answer, _t("evaluate_answer", "Score an interview answer the user gave.", {"answer": STR}, ["answer"])),
  "save_business_answers": (save_business_answers, _t("save_business_answers", "Save business answers the user gave; returns the plan or the next missing question.", {k: STR for k in ("what", "who", "where", "cost", "price", "marketing")})),

@@ -30,7 +30,7 @@ export default function Lesson() {
     <State s={lesson} retry={retry}>
       {(d) => (
         <>
-          <Link to="/app/learn">← Courses</Link>
+          <Link className="backlink" to="/app/learn">← Courses</Link>
           <h1>{d.title}</h1>
           <div className="card">
             <p>{d.body}</p>

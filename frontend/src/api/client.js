@@ -1,4 +1,5 @@
-const BASE=import.meta.env.VITE_API_URL||'http://localhost:5000';
+// VITE_API_URL empty = the API lives at the same address as the website (production). Development sets it in .env.
+const BASE=import.meta.env.VITE_API_URL??'http://localhost:5000';
 export const getToken=()=>{try{return localStorage.getItem('inua_token')}catch{return null}};
 export const setToken=t=>{try{t?localStorage.setItem('inua_token',t):localStorage.removeItem('inua_token')}catch{}};
 export async function api(path,{method='GET',body}={}){

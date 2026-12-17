@@ -17,8 +17,8 @@ bp = Blueprint("learning", __name__)
 @auth()
 def courses():
     done = done_ids(g.user)
-    return jsonify(courses=[{"id": c.id, "title": c.title, "grants": c.grants, "lessons": [{"id": l.id, "title": l.title, "done": l.id in done} for l in c.lessons],
-                             "modules": len(c.modules), "available_modules": sum(m.available for m in c.modules)} for c in Course.query.all()])
+    return jsonify(courses=[{"id": c.id, "title": c.title, "grants": c.grants, "lessons": [{"id": l.id, "title": l.title, "done": l.id in done} for l in c.lessons]} for c in Course.query.all()])
+
 
 
 @bp.get("/api/learning/plan")

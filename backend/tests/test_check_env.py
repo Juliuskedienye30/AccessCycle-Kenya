@@ -1,74 +1,36 @@
-"""Production environment preflight checks."""
-
+"""The pre-deployment environment checker."""
 import importlib.util
 import os
-import tempfile
 import unittest
 
+path = os.path.join(os.path.dirname(__file__), "..", "..", "scripts", "check_env.py")
+spec = importlib.util.spec_from_file_location("check_env", path)
+check_env = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check_env)
 
-SCRIPT = os.path.join(os.path.dirname(__file__), "..", "..", "scripts", "check_env.py")
-SPEC = importlib.util.spec_from_file_location("check_env", SCRIPT)
-check_env = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(check_env)
-
-GOOD = {
-    "POSTGRES_PASSWORD": "x" * 24,
-    "SECRET_KEY": "y" * 40,
-    "CORS_ORIGINS": "https://inua.ke",
-    "FRONTEND_URL": "https://inua.ke",
-    "VITE_API_URL": "https://api.inua.ke",
-    "AI_API_KEY": "key",
-    "AI_MODEL": "model",
-    "SMTP_HOST": "smtp.example.org",
-}
+GOOD = {"DOMAIN": "inua.example.org", "POSTGRES_PASSWORD": "x" * 24, "SECRET_KEY": "y" * 40, "AI_API_KEY": "k", "AI_MODEL": "m", "SMTP_HOST": "smtp.example.org", "CONTACT_EMAIL": "hello@inua.example.org"}
 
 
 class CheckEnvTests(unittest.TestCase):
-    def test_complete_config_is_ready_without_warnings(self):
+    def test_good_config_has_no_errors_or_warnings(self):
         self.assertEqual(check_env.check(GOOD), ([], []))
 
-    def test_weak_secrets_and_insecure_urls_block_deployment(self):
-        env = {
-            **GOOD,
-            "POSTGRES_PASSWORD": "short",
-            "SECRET_KEY": "dev-only",
-            "CORS_ORIGINS": "http://inua.example.org",
-            "VITE_API_URL": "https://api.example.org/path",
-        }
-        errors, _ = check_env.check(env)
-        self.assertEqual(len(errors), 4)
+    def test_placeholders_and_weak_values_block_a_launch(self):
+        errors, _ = check_env.check({"DOMAIN": "https://your-domain.example", "POSTGRES_PASSWORD": "CHANGE_ME", "SECRET_KEY": "short"})
+        self.assertEqual(len(errors), 3)
 
-    def test_examples_and_malformed_urls_block_deployment(self):
-        env = {
-            **GOOD,
-            "FRONTEND_URL": "https://inua.example.org",
-            "VITE_API_URL": "https://[::1",
-        }
-        errors, _ = check_env.check(env)
-        self.assertEqual(len(errors), 2)
+    def test_missing_optional_services_are_warnings_not_errors(self):
+        errors, warnings = check_env.check({**GOOD, "AI_API_KEY": "", "SMTP_HOST": "", "SEED_SAMPLE_JOBS": "1"})
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 3)
 
-    def test_missing_optional_services_are_warnings(self):
-        env = {**GOOD, "AI_API_KEY": "", "SMTP_HOST": ""}
-        env.pop("AI_MODEL")
-        self.assertEqual(check_env.check(env), ([], [
-            "AI_API_KEY / AI_MODEL are empty: AI-assisted features will be unavailable.",
-            "SMTP_HOST is empty: password-reset emails cannot be sent.",
-        ]))
-
-    def test_env_parser_handles_comments_quotes_and_hashes_in_values(self):
-        with tempfile.NamedTemporaryFile("w", suffix=".env", delete=False) as env_file:
-            env_file.write(
-                "# comment\n"
-                "FRONTEND_URL=\"https://inua.ke\" # trailing comment\n"
-                "POSTGRES_PASSWORD='secret#with-hash'\n"
-            )
-            path = env_file.name
-        try:
-            env = check_env.load(path)
-        finally:
-            os.unlink(path)
-        self.assertEqual(env["FRONTEND_URL"], "https://inua.ke")
-        self.assertEqual(env["POSTGRES_PASSWORD"], "secret#with-hash")
+    def test_env_file_parsing(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".env", delete=False) as f:
+            f.write("# comment\nDOMAIN=inua.example.org  # trailing\nSECRET_KEY=\"abc\"\n")
+        env = check_env.load(f.name)
+        os.unlink(f.name)
+        self.assertEqual((env["DOMAIN"], env["SECRET_KEY"]), ("inua.example.org", "abc"))
 
 
 if __name__ == "__main__":

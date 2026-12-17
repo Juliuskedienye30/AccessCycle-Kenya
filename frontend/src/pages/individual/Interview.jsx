@@ -4,7 +4,6 @@ import { useMe } from '../../context/AuthContext.jsx';
 import useLoad from '../../hooks/useLoad.js';
 import { mic } from '../../hooks/useSpeech.js';
 import State from '../../components/State.jsx';
-import Markdown from '../../components/Markdown.jsx';
 
 export default function Interview() {
   const { me } = useMe();
@@ -60,9 +59,8 @@ export default function Interview() {
                   {Object.entries(feedback.scores).map(([k, v]) => (
                     <div key={k}><p>{k}: <b>{v}/10</b></p><div className="bar" aria-hidden="true"><i style={{ width: v * 10 + '%' }} /></div></div>
                   ))}
-                  <p><b>Improve:</b></p>
-                  <Markdown source={feedback.improve} />
-                  {feedback.ai_feedback && <><p><b>INUA AI:</b></p><Markdown source={feedback.ai_feedback} /></>}
+                  <p><b>Improve:</b> {feedback.improve}</p>
+                  {feedback.ai_feedback && <p><b>INUA AI:</b> {feedback.ai_feedback}</p>}
                   <p className="note">Scores method: {feedback.method}. Try the same question again after improving your answer.</p>
                 </>
               )}

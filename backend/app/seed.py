@@ -1,4 +1,6 @@
-"""Sample content for a fresh database: 14 realistic opportunities and 5 short courses (15 lessons)."""
+"""Seed data. Courses are real content and always seeded. Sample jobs are placeholders for staging and training only: they are flagged
+sample=True, shown with a "Sample listing" label, cannot be applied to, and are OFF by default in production (SEED_SAMPLE_JOBS=1 to enable)."""
+import os
 from datetime import date, timedelta
 
 from .extensions import db
@@ -52,17 +54,20 @@ COURSES = [
 ]
 
 
-def seed():
-    """Insert sample content only when the database has none."""
-    if Job.query.first():
-        return
-    deadline = (date.today() + timedelta(days=60)).isoformat()
-    for title, employer, location, mode, skills, level, category, requirements in JOBS:
-        db.session.add(Job(title=title, employer=employer, location=location, mode=mode, skills=skills, experience_level=level, category=category,
-                           requirements=requirements, description=f"{title} at {employer}. {requirements}", deadline=deadline, approved=True))
-    for title, grants, lessons in COURSES:
-        course = Course(title=title, grants=grants)
-        db.session.add(course)
-        for position, (lt, body, simple, question, options, answer, explain) in enumerate(lessons):
-            course.lessons.append(Lesson(position=position, title=lt, body=body, simple=simple, question=question, options=options, answer=answer, explain=explain))
+def seed(sample_jobs=None):
+    """Insert the courses if there are none, and the sample jobs if enabled and not already present."""
+    if sample_jobs is None:
+        production = os.getenv("APP_ENV") == "production"
+        sample_jobs = os.getenv("SEED_SAMPLE_JOBS", "0" if production else "1") == "1"
+    if sample_jobs and not Job.query.filter_by(sample=True).first():
+        deadline = (date.today() + timedelta(days=60)).isoformat()
+        for title, employer, location, mode, skills, level, category, requirements in JOBS:
+            db.session.add(Job(title=title, employer=employer, location=location, mode=mode, skills=skills, experience_level=level, category=category,
+                               requirements=requirements, description=f"{title} at {employer}. {requirements}", deadline=deadline, approved=True, sample=True))
+    if not Course.query.first():
+        for title, grants, lessons in COURSES:
+            course = Course(title=title, grants=grants)
+            db.session.add(course)
+            for position, (lt, body, simple, question, options, answer, explain) in enumerate(lessons):
+                course.lessons.append(Lesson(position=position, title=lt, body=body, simple=simple, question=question, options=options, answer=answer, explain=explain))
     db.session.commit()

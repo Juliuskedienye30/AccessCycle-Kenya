@@ -15,7 +15,7 @@ const LINKS = [
 
 export default function EmployerShell() {
   return (
-    <Frame links={LINKS}>
+    <Frame links={LINKS} signOutOnMobile>
       <Routes>
         <Route index element={<Dashboard />} />
         <Route path="jobs/new" element={<CreateJob />} />

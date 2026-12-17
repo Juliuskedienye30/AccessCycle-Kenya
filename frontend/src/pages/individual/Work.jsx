@@ -10,13 +10,8 @@ const MODES = ['all', 'remote', 'hybrid', 'on-site', 'gig', 'internship'];
 export default function Work() {
   const { me } = useMe();
   const [mode, setMode] = useState('all');
-  const [accessibility, setAccessibility] = useState('all');
   const [showAll, setShowAll] = useState(false);
-  const params = new URLSearchParams();
-  if (mode !== 'all') params.set('mode', mode);
-  if (accessibility !== 'all') params.set('accessibility', accessibility);
-  const query = params.toString();
-  const [jobs, retry] = useLoad('/api/jobs' + (query ? `?${query}` : ''), [me.skills.length]);
+  const [jobs, retry] = useLoad('/api/jobs' + (mode === 'all' ? '' : '?mode=' + mode), [me.skills.length]);
   const [applications] = useLoad('/api/applications');
   const limit = me.prefs?.reduce_scrolling && !showAll ? 3 : Infinity;
 
@@ -29,25 +24,21 @@ export default function Work() {
       <div className="row" role="group" aria-label="Type of work">
         {MODES.map((m) => <button key={m} className="chip" aria-pressed={mode === m} onClick={() => setMode(m)}>{m === 'all' ? 'All' : m}</button>)}
       </div>
-      <div className="row" role="group" aria-label="Accessibility information">
-        <button className="chip" aria-pressed={accessibility === 'all'} onClick={() => setAccessibility('all')}>All accessibility information</button>
-        <button className="chip" aria-pressed={accessibility === 'verified'} onClick={() => setAccessibility('verified')}>Verified inclusive</button>
-        <button className="chip" aria-pressed={accessibility === 'reported'} onClick={() => setAccessibility('reported')}>Employer-reported</button>
-      </div>
-      <p className="note">Jobs with verified accessibility information are shown first. Jobs without details remain available unless you choose a filter.</p>
       <State s={jobs} retry={retry}>
         {(d) => (
           <>
-            {d.jobs.length === 0 && <p>No jobs of this type right now.</p>}
+            {d.jobs.length === 0 && (
+              <div className="card">
+                <h2>{mode === 'all' ? 'No jobs are listed yet' : 'No jobs of this type right now'}</h2>
+                <p>{mode === 'all' ? 'Employers are still joining INUA. When they post jobs you will see them here, ranked by your skills.' : 'Try another type of work, or check back soon.'}</p>
+                <p>A good use of the time: <Link to="/app/learn">build a skill in Learn</Link> so you are ready, and <Link to="/app/cv">start your CV</Link>.</p>
+              </div>
+            )}
             {d.jobs.slice(0, limit).map((j) => (
               <div className="card" key={j.id}>
                 <h2><Link to={`/app/work/${j.id}`}>{j.title}</Link></h2>
                 <p>{j.employer} · {j.location} · apply by {fmtDate(j.deadline)}</p>
-                <p>
-                  {j.source_type === 'partner' && <span className="tag">Partner listing</span>}{' '}
-                  <span className="tag">{j.accessibility.status === 'verified' ? 'Accessibility verified' : j.accessibility.status === 'reported' ? 'Accessibility reported' : 'Accessibility not stated'}</span>
-                </p>
-                <p><span className="tag">{j.mode}</span> <span className="tag">{j.experience_level}</span> <span className="tag">{j.category}</span></p>
+                <p><span className="tag">{j.mode}</span> <span className="tag">{j.experience_level}</span> <span className="tag">{j.category}</span>{j.sample && <> <span className="tag">Sample listing</span></>}</p>
                 <p><b>{j.match.score}/{j.match.total}</b> skills match{j.match.gap.length > 0 && <> — gap: <span className="err">{j.match.gap.join(', ')}</span></>}</p>
               </div>
             ))}
@@ -55,7 +46,7 @@ export default function Work() {
           </>
         )}
       </State>
-      <p className="note">Tip: open Ask INUA and upload a job poster to have it explained and compared with your skills. Partner listings link to the original employer posting.</p>
+      <p className="note">Tip: open Ask INUA and upload a job poster to have it explained and compared with your skills.</p>
       <h2>My applications</h2>
       <State s={applications} retry={() => {}}>
         {(d) => d.applications.length === 0 ? <p>You have not applied yet.</p> : d.applications.map((a) => (

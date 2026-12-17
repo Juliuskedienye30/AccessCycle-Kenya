@@ -21,7 +21,7 @@ def course_json(name):
 class ContentFiles(unittest.TestCase):
     def test_every_course_has_at_least_ten_modules_and_valid_questions(self):
         files = [f for f in os.listdir(CONTENT) if f.endswith(".json")]
-        self.assertEqual(len(files), 6)
+        self.assertEqual(len(files), 5)
         for f in files:
             data = course_json(f)
             self.assertGreaterEqual(len(data["modules"]), 10, f)
@@ -46,6 +46,7 @@ class ContentFiles(unittest.TestCase):
                     self.assertTrue(all(t.get("notes") and t.get("exercises") for t in m["topics"]), m["title"])
         self.assertEqual(written, 8)
 
+
 class Flow(unittest.TestCase):
     def setUp(self):
         self.app = create_app({"SQLALCHEMY_DATABASE_URI": "sqlite://", "TESTING": True})
@@ -60,29 +61,16 @@ class Flow(unittest.TestCase):
     def modules(self):
         return self.c.get(f"/api/curriculum/courses/{self.course_id}", headers=self.h).json["modules"]
 
-    def test_new_course_is_created_with_written_modules_and_outline(self):
-        data = course_json("data-structures-algorithms-cpp.json")
-        with self.app.app_context():
-            course = Course.query.filter_by(title=data["course"]).first()
-            self.assertIsNotNone(course)
-            self.assertEqual(course.grants, data["grants"])
-            course_id = course.id
-        modules = self.c.get(f"/api/curriculum/courses/{course_id}", headers=self.h).json["modules"]
-        self.assertEqual(len(modules), 12)
-        self.assertEqual([module["available"] for module in modules[:3]], [True, True, False])
-        self.assertIn("Problem specification", modules[0]["title"])
-        self.assertIn("Searching", modules[9]["title"])
-
     def test_course_listing_shows_modules_and_availability(self):
         mods = self.modules()
         self.assertEqual(len(mods), 12)
-        self.assertEqual([m["available"] for m in mods[:3]], [True, True, False])
+        self.assertEqual([m["available"] for m in mods[:5]], [True, True, True, True, False])
         listing = self.c.get("/api/curriculum/courses", headers=self.h).json["courses"]
         self.assertEqual({c["modules"] for c in listing}, {12})
-        self.assertEqual(sorted(c["available_modules"] for c in listing), [1, 1, 1, 1, 2, 2])
+        self.assertEqual(sorted(c["available_modules"] for c in listing), [1, 1, 1, 1, 4])
 
     def test_outlined_module_is_honestly_unavailable(self):
-        outline = self.modules()[2]
+        outline = self.modules()[4]
         self.assertEqual(self.c.get(f"/api/curriculum/topics/{outline['topics'][0]['id']}", headers=self.h).status_code, 404)
         self.assertEqual(self.c.get(f"/api/curriculum/modules/{outline['id']}/exam", headers=self.h).status_code, 404)
 

@@ -10,3 +10,6 @@ One user context (skills, accessibility preferences, progress) feeds every modul
       ADAPT     preferences (language, simple wording, audio) change responses
 
 backend/app/{models,services,routes,ai} keep data, logic, HTTP and AI separate. frontend/src/{layouts,pages,components,hooks,context,api} do the same for the UI.
+
+## Deployment shape
+Internet -> Caddy (HTTPS) -> /api/* to the Flask API (gunicorn), every other path to the website (nginx). The API talks to PostgreSQL. Only Caddy has public ports.

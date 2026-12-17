@@ -446,49 +446,467 @@
   },
   {
    "title": "Windows desktop and settings",
-   "summary": "Finding your way around Windows and adjusting it to suit you, including accessibility settings.",
+   "summary": "Finding your way around Windows and adjusting it to suit your eyes, hands and hearing.",
    "pass_mark": 70,
    "topics": [
     {
-     "title": "The desktop, taskbar and Start menu"
+     "title": "The desktop, taskbar and Start menu",
+     "notes": "## The desktop\nThe desktop is the main screen you see after logging in. It can hold **icons** and **shortcuts** to programs and files.\n\n## The taskbar\nThe **taskbar** is the bar along the bottom edge of the screen.\n- The **Start button** opens the Start menu.\n- The **search box** finds programs, files and settings.\n- Open programs appear as icons you can click to switch between them.\n- On the right is the **notification area**: the clock, Wi-Fi, volume and battery.\n\n## The Start menu\nThe Start menu shows your programs and the **power** button. It also leads to **Settings**.\n\n## Your screen may look different\nWindows 10, Windows 11 and different computer makers look slightly different. The ideas are the same. If you cannot find something, type its name in the search box.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Where do you find the clock, Wi-Fi and volume icons?",
+       "options": [
+        "In the notification area on the right of the taskbar",
+        "In the Recycle Bin",
+        "On the keyboard"
+       ],
+       "answer": 0,
+       "explain": "The notification area holds the clock and quick settings."
+      },
+      {
+       "type": "practice",
+       "task": "On your computer, find the Start button, the search box, the clock and the volume icon. Write where each one is.",
+       "model_answer": "For example: Start button at the bottom left or centre, search box next to it, clock and volume icon at the bottom right."
+      }
+     ]
     },
     {
-     "title": "Windows and apps"
+     "title": "Windows, programs and switching between them",
+     "notes": "## Opening a program\nClick **Start**, choose the program, or type its name in the search box and press Enter. You can also double-click its icon.\n\n## The three window buttons\nAt the top right of every window:\n- **Minimise** hides the window on the taskbar. The program keeps running.\n- **Maximise** makes the window fill the screen. Click it again to restore the size.\n- **Close** (X) closes the program.\n\n## Moving and resizing\nDrag the **title bar** at the top to move a window. Drag a corner or edge to change its size.\n\n## Switching windows\n- Click the program's icon on the taskbar.\n- Press **Alt + Tab** to flip between open windows.\n\n## Two windows side by side\nPress the **Windows key + Left arrow** or **Right arrow** to place a window on one half of the screen.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What does the minimise button do?",
+       "options": [
+        "Closes the program and deletes your work",
+        "Hides the window on the taskbar while the program keeps running",
+        "Shuts the computer down"
+       ],
+       "answer": 1,
+       "explain": "A minimised program is still open."
+      },
+      {
+       "type": "choice",
+       "q": "Which shortcut switches between open windows?",
+       "options": [
+        "Alt + Tab",
+        "Ctrl + P",
+        "Shift + F"
+       ],
+       "answer": 0,
+       "explain": "Hold Alt and tap Tab."
+      },
+      {
+       "type": "practice",
+       "task": "Open two programs (for example Notepad and a browser). Switch between them using the taskbar, then using Alt + Tab. Describe what you did.",
+       "model_answer": "Click each icon on the taskbar to bring that window forward. Then hold Alt and press Tab to cycle through the windows."
+      }
+     ]
     },
     {
-     "title": "Settings and personalising"
+     "title": "Settings: display, sound and Wi-Fi",
+     "notes": "## Opening Settings\nPress **Windows key + I**, or open **Start** and choose the gear icon.\n\n## Display\n- **Brightness** makes the screen easier to see in light or dark rooms.\n- **Scale** makes text, apps and icons bigger, for example 125 percent.\n\n## Sound\nSet the **volume** and choose where sound comes out, such as speakers or headphones.\n\n## Wi-Fi\nOpen the Wi-Fi icon in the taskbar, choose your network, and type its password once.\n\n## Saving mobile data\nWhen you share data from a phone, open the network's properties and turn on **Metered connection**. Windows then limits background downloads, so your bundle lasts longer.\n\n## Finding anything\nSettings has a **search box** at the top. Type what you want, such as 'text size'.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which shortcut opens Settings?",
+       "options": [
+        "Windows key + I",
+        "Ctrl + S",
+        "Alt + F4"
+       ],
+       "answer": 0,
+       "explain": "Windows key + I opens Settings."
+      },
+      {
+       "type": "choice",
+       "q": "Why turn on 'Metered connection' when using a phone's mobile data?",
+       "options": [
+        "It reduces background downloads so your bundle lasts longer",
+        "It makes the computer faster",
+        "It locks the screen"
+       ],
+       "answer": 0,
+       "explain": "Windows then avoids heavy background data use."
+      },
+      {
+       "type": "practice",
+       "task": "Open Settings. Find where to change the screen brightness and where to connect to Wi-Fi. Write the steps you followed.",
+       "model_answer": "For example: Windows key + I, then System, then Display for brightness; the Wi-Fi icon in the taskbar, or Network and internet in Settings, to connect."
+      }
+     ]
     },
     {
-     "title": "Accessibility settings (text size, magnifier, narrator, sticky keys)"
+     "title": "Accessibility settings",
+     "notes": "## Where to find them\nOpen **Settings**, then **Accessibility** (called **Ease of Access** on older versions).\n\n## If you find reading the screen hard\n- **Text size** makes text bigger everywhere.\n- **Magnifier** zooms in. Press **Windows key + Plus (+)** to turn it on and **Windows key + Esc** to turn it off.\n- **Contrast themes** give strong colours. **Left Alt + left Shift + Print Screen** switches high contrast on or off.\n- **Narrator** reads the screen aloud. Press **Ctrl + Windows key + Enter** to start it.\n- You can also make the **mouse pointer** bigger.\n\n## If you cannot hear well\nTurn on **captions**, and **mono audio** if you hear better in one ear.\n\n## If using the keyboard or mouse is hard\n- **Sticky Keys** lets you press shortcut keys one after another. Press **Shift five times** to turn it on.\n- The **on-screen keyboard** lets you type by clicking or tapping.\n- **Voice typing** (Windows key + H) lets you speak instead of typing.\n\nOptions differ a little between versions. Ask INUA if you get stuck.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which feature lets you press shortcut keys one at a time instead of together?",
+       "options": [
+        "Sticky Keys",
+        "Narrator",
+        "Magnifier"
+       ],
+       "answer": 0,
+       "explain": "Sticky Keys holds the first key until you press the next."
+      },
+      {
+       "type": "choice",
+       "q": "What does Narrator do?",
+       "options": [
+        "Reads what is on the screen aloud",
+        "Makes a video",
+        "Prints the page"
+       ],
+       "answer": 0,
+       "explain": "Narrator is a screen reader."
+      },
+      {
+       "type": "choice",
+       "q": "Which shortcut turns Magnifier on?",
+       "options": [
+        "Ctrl + M",
+        "Windows key + Plus (+)",
+        "Alt + F"
+       ],
+       "answer": 1,
+       "explain": "Windows key + Plus zooms in; Windows key + Esc turns it off."
+      },
+      {
+       "type": "practice",
+       "task": "Choose three accessibility settings that would help you or someone you know. For each, say what it does and where you would find it.",
+       "model_answer": "A good answer names the setting (for example Text size, Narrator, Sticky Keys), says what it changes, and says it is under Settings, then Accessibility."
+      }
+     ]
     },
     {
-     "title": "Installing and removing programs"
+     "title": "Installing, updating and removing programs safely",
+     "notes": "## Where to get programs\nUse the **Microsoft Store** or the **official website** of the program. Do not install programs from links in messages, or from copies on strangers' flash drives.\n\n## While installing\nRead each screen. Many installers offer extra programs. **Untick** anything you do not want, then continue.\n\n## Keep Windows up to date\nOpen **Settings**, then **Windows Update**, and install updates. Updates fix security problems. Restart when asked.\n\n## Removing a program\nOpen **Settings**, then **Apps**, find the program, and choose **Uninstall**. Do not delete program folders by hand.\n\n## Pirated software\nCracked or 'free' copies of paid programs often contain viruses. It is safer to use free, legal programs.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Where should you download a program from?",
+       "options": [
+        "Any link someone sends you",
+        "The official website or the Microsoft Store",
+        "A stranger's flash drive"
+       ],
+       "answer": 1,
+       "explain": "Official sources are safest."
+      },
+      {
+       "type": "practice",
+       "task": "Write a four-step safety checklist to follow before you install any program.",
+       "model_answer": "For example: 1 Find the official website or the Microsoft Store. 2 Check the name matches the program. 3 Read each install screen and untick extras. 4 Scan or update, and keep a way to uninstall it."
+      }
+     ]
     }
    ],
-   "exam": []
+   "exam": [
+    {
+     "q": "What is the taskbar?",
+     "options": [
+      "The bar along the screen edge with Start, open programs and the clock",
+      "A kind of file",
+      "A virus"
+     ],
+     "answer": 0,
+     "explain": "The taskbar is the bar at the bottom of the screen."
+    },
+    {
+     "q": "A minimised program...",
+     "options": [
+      "Has been deleted",
+      "Is still running",
+      "Has been uninstalled"
+     ],
+     "answer": 1,
+     "explain": "Minimise only hides the window."
+    },
+    {
+     "q": "Which shortcut switches between open windows?",
+     "options": [
+      "Alt + Tab",
+      "Ctrl + C",
+      "Shift + Enter"
+     ],
+     "answer": 0,
+     "explain": "Alt + Tab flips between windows."
+    },
+    {
+     "q": "What does Windows key + I open?",
+     "options": [
+      "Settings",
+      "The Recycle Bin",
+      "A new folder"
+     ],
+     "answer": 0,
+     "explain": "It opens Settings."
+    },
+    {
+     "q": "What does 'Metered connection' help you do?",
+     "options": [
+      "Save mobile data",
+      "Print faster",
+      "Make the screen brighter"
+     ],
+     "answer": 0,
+     "explain": "It limits background data use."
+    },
+    {
+     "q": "What does Sticky Keys do?",
+     "options": [
+      "Lets you press shortcut keys one at a time",
+      "Locks the keyboard",
+      "Turns off the screen"
+     ],
+     "answer": 0,
+     "explain": "It holds each key until you press the next."
+    },
+    {
+     "q": "What does Narrator do?",
+     "options": [
+      "Reads the screen aloud",
+      "Records your voice",
+      "Fixes viruses"
+     ],
+     "answer": 0,
+     "explain": "Narrator reads out what is on the screen."
+    },
+    {
+     "q": "What is the safest way to get a program?",
+     "options": [
+      "From the official website or the Microsoft Store",
+      "From a link in a message",
+      "From a cracked copy"
+     ],
+     "answer": 0,
+     "explain": "Official sources protect you from viruses."
+    }
+   ]
   },
   {
    "title": "Typing and keyboard skills",
-   "summary": "Typing correctly and quickly, and using voice typing.",
+   "summary": "Sitting comfortably, using the home row, typing capitals, numbers and symbols, building speed and accuracy, and typing by voice.",
    "pass_mark": 70,
    "topics": [
     {
-     "title": "Home row and posture"
+     "title": "Posture and the home row",
+     "notes": "## Sit comfortably\nSit with your back supported and feet flat. Keep your wrists straight and relaxed, and the screen at eye level. Take short breaks.\n\n## The home row\nRest your fingers on the middle row of letters: **A S D F** (left hand) and **J K L ;** (right hand). The keys **F** and **J** have small bumps so you can find them without looking. Your **thumbs** rest on the Space bar.\n\n## Each finger has its own keys\nFrom the home row, each finger reaches for the keys above and below it, then returns home. This is how people type fast without looking.\n\n## Look at the screen, not the keys\nLooking at the screen helps you catch mistakes. At first you will be slow. That is normal.\n\n## There are other ways\nIf you type with one finger, or with one hand, or use a head pointer or voice, that is fine. The goal is to communicate clearly. Voice typing is covered later in this module.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which keys have small bumps to help you find the home row?",
+       "options": [
+        "F and J",
+        "A and ;",
+        "Q and P"
+       ],
+       "answer": 0,
+       "explain": "The bumps on F and J guide your index fingers."
+      },
+      {
+       "type": "practice",
+       "task": "Place your fingers on the home row without looking and type 'asdf jkl;' five times. Say how it felt and which keys were hard.",
+       "model_answer": "Answers vary. A good answer notes any keys that were hard to reach and says you will practise them slowly."
+      }
+     ]
     },
     {
-     "title": "Numbers and symbols"
+     "title": "Letters, capitals and punctuation",
+     "notes": "## Capital letters\nHold **Shift** while you press a letter to make a capital. **Caps Lock** keeps capitals on until you press it again.\n\n## Spaces\nPress the **Space bar** once between words. Leave **one space** after a full stop, comma or question mark.\n\n## New lines\n**Enter** starts a new line. **Tab** moves along. **Backspace** deletes the letter before the cursor.\n\n## Punctuation\n- **.** full stop, **,** comma, **?** question mark, **!** exclamation mark\n- **'** apostrophe and **\" \"** quotation marks\n\n## Checking your work\nRead your text out loud once. Mistakes are easier to hear than to see.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "How many spaces do you leave after a full stop?",
+       "options": [
+        "One",
+        "None",
+        "Five"
+       ],
+       "answer": 0,
+       "explain": "One space after punctuation."
+      },
+      {
+       "type": "choice",
+       "q": "Which key makes a capital letter while you hold it?",
+       "options": [
+        "Shift",
+        "Tab",
+        "Enter"
+       ],
+       "answer": 0,
+       "explain": "Hold Shift while pressing the letter."
+      },
+      {
+       "type": "practice",
+       "task": "Type this sentence exactly: Amina went to Nairobi on Monday, and she bought three books.",
+       "model_answer": "Check: capital A, N and M; a comma after Monday; a full stop at the end; single spaces between words."
+      }
+     ]
     },
     {
-     "title": "Speed and accuracy practice"
+     "title": "Numbers and symbols",
+     "notes": "## Two places for numbers\nUse the **number row** above the letters, or the **numeric keypad** on the right. The keypad works when **Num Lock** is on.\n\n## Symbols\nMany symbols need **Shift**. On many keyboards the **@** sign is **Shift + 2**. On others it is **Shift + the apostrophe key**. Look at the key tops to see the symbols on your keyboard.\n\n## Common uses\n- Phone numbers: type the digits without spaces if a form asks for it.\n- Email addresses: **name@example.com** has no spaces.\n- Money: write amounts clearly, for example KES 1,500.\n\n## Check numbers twice\nA single wrong digit changes a phone number or a price. Read numbers back slowly.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "How can you type numbers?",
+       "options": [
+        "With the number row, or the keypad when Num Lock is on",
+        "Only with the mouse",
+        "Only with the function keys"
+       ],
+       "answer": 0,
+       "explain": "Both the number row and the keypad work."
+      },
+      {
+       "type": "practice",
+       "task": "Type an example email address and a phone number. Say how you found the @ key on your keyboard.",
+       "model_answer": "For example name@example.com and 0712345678. The @ key is often Shift + 2 or Shift + the apostrophe key; look at the key tops."
+      }
+     ]
     },
     {
-     "title": "Keyboard shortcuts"
+     "title": "Building speed and accuracy",
+     "notes": "## Accuracy first\nType correctly before you type fast. Speed grows by itself when you make fewer mistakes.\n\n## Practise a little every day\nFifteen minutes a day is better than two hours once a week. Free typing-practice websites give short lessons and show your progress.\n\n## Measure progress\nSpeed is counted in **words per minute (WPM)**. Write down your WPM each week. Many office jobs expect around 30 to 40 WPM, but accuracy matters more.\n\n## Look after your body\nTake a break every 20 minutes. Look at something far away for 20 seconds. Stretch your hands and wrists.\n\n## Proofread\nBefore you send or print, read your text again. Check names, numbers and dates.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "What should you aim for first when learning to type?",
+       "options": [
+        "Speed before accuracy",
+        "Accuracy before speed",
+        "Looking only at your hands"
+       ],
+       "answer": 1,
+       "explain": "Accuracy builds speed."
+      },
+      {
+       "type": "choice",
+       "q": "What does WPM stand for?",
+       "options": [
+        "Words per minute",
+        "Wires per machine",
+        "Windows power mode"
+       ],
+       "answer": 0,
+       "explain": "WPM measures typing speed."
+      },
+      {
+       "type": "practice",
+       "task": "Make a two-week typing practice plan: when you will practise, for how long and your goal.",
+       "model_answer": "For example: 15 minutes every evening, start at 15 WPM and aim for 22 WPM, writing the score in a notebook each Sunday."
+      }
+     ]
     },
     {
-     "title": "Voice typing"
+     "title": "Voice typing and other ways to enter text",
+     "notes": "## Voice typing\nSpeak and the computer types for you.\n- On Windows press **Windows key + H**.\n- In Google Docs open **Tools**, then **Voice typing**.\n- On a phone, tap the **microphone** on the keyboard.\n\n## Speak well\nUse a quiet place and speak clearly at a steady pace. Say punctuation aloud, for example 'comma' and 'full stop'. Not every tool understands every language, so test Kiswahili and English in your tool.\n\n## Always check\nVoice typing makes mistakes, especially with names. Read the text and fix errors.\n\n## Privacy\nMany voice tools send your speech over the internet to be turned into text. Avoid saying passwords or private details.\n\n## Other options\n**Predictive text** suggests words as you type. The **on-screen keyboard** lets you type by tapping. Some people use switches or pointing devices.",
+     "exercises": [
+      {
+       "type": "choice",
+       "q": "Which shortcut starts voice typing in Windows?",
+       "options": [
+        "Windows key + H",
+        "Ctrl + V",
+        "Alt + Tab"
+       ],
+       "answer": 0,
+       "explain": "Windows key + H opens voice typing."
+      },
+      {
+       "type": "practice",
+       "task": "Use voice typing, or your phone's microphone key, to dictate three sentences. Note which mistakes you had to fix and how you could speak more clearly next time.",
+       "model_answer": "A good answer lists mistakes (for example names or punctuation) and a plan such as speaking more slowly, in a quiet place, and saying punctuation aloud."
+      }
+     ]
     }
    ],
-   "exam": []
+   "exam": [
+    {
+     "q": "Which keys have small bumps on most keyboards?",
+     "options": [
+      "F and J",
+      "A and S",
+      "Z and X"
+     ],
+     "answer": 0,
+     "explain": "They help you find the home row."
+    },
+    {
+     "q": "Where do your thumbs rest?",
+     "options": [
+      "On the Space bar",
+      "On the Enter key",
+      "On the Tab key"
+     ],
+     "answer": 0,
+     "explain": "Thumbs rest on the Space bar."
+    },
+    {
+     "q": "How do you make a capital letter?",
+     "options": [
+      "Hold Shift and press the letter",
+      "Press Tab",
+      "Press Backspace"
+     ],
+     "answer": 0,
+     "explain": "Shift makes capitals."
+    },
+    {
+     "q": "How many spaces go after a full stop?",
+     "options": [
+      "One",
+      "Three",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "One space after punctuation."
+    },
+    {
+     "q": "The numeric keypad types numbers when...",
+     "options": [
+      "Num Lock is on",
+      "The monitor is off",
+      "Caps Lock is on"
+     ],
+     "answer": 0,
+     "explain": "Num Lock must be on."
+    },
+    {
+     "q": "What should you do first when learning to type?",
+     "options": [
+      "Be accurate",
+      "Type as fast as possible",
+      "Never look at the screen"
+     ],
+     "answer": 0,
+     "explain": "Accuracy first; speed follows."
+    },
+    {
+     "q": "What is a good break habit?",
+     "options": [
+      "Look at something far away for 20 seconds every 20 minutes",
+      "Type for four hours without stopping",
+      "Ignore pain in your hands"
+     ],
+     "answer": 0,
+     "explain": "Regular breaks protect your eyes and hands."
+    },
+    {
+     "q": "Which shortcut starts voice typing in Windows?",
+     "options": [
+      "Windows key + H",
+      "Ctrl + Z",
+      "Alt + F4"
+     ],
+     "answer": 0,
+     "explain": "Windows key + H."
+    }
+   ]
   },
   {
    "title": "The internet and web browsers",

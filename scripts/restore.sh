@@ -1,22 +1,10 @@
-#!/usr/bin/env bash
-# Restore replaces all data in the inua database.
-set -euo pipefail
-
-if [[ $# -ne 1 || ! -f "$1" ]]; then
-  printf 'Usage: %s path/to/inua-backup.sql.gz\n' "$0" >&2
-  exit 1
-fi
-gzip -t -- "$1"
-read -r -p "This REPLACES all current database data. Type YES to continue: " answer
-if [[ "$answer" != "YES" ]]; then
-  printf 'Restore cancelled.\n'
-  exit 1
-fi
-
+#!/bin/sh
+# Restore a backup into the running database. WARNING: replaces all current data.   Usage: sh scripts/restore.sh backups/inua-2027-01-01-0200.sql.gz
+set -e
+[ -f "$1" ] || { echo "Give the path of a backup file"; exit 1; }
+printf "This REPLACES all data in the database. Type YES to continue: "; read ANSWER; [ "$ANSWER" = "YES" ] || exit 1
 docker compose stop backend
-trap 'docker compose start backend' EXIT
-docker compose exec -T db psql -v ON_ERROR_STOP=1 -U inua -d postgres \
-  -c 'DROP DATABASE IF EXISTS inua WITH (FORCE);' \
-  -c 'CREATE DATABASE inua OWNER inua;'
-gzip -dc -- "$1" | docker compose exec -T db psql -v ON_ERROR_STOP=1 -U inua -d inua
-printf 'Restore finished.\n'
+docker compose exec -T db psql -U inua -d postgres -c "DROP DATABASE IF EXISTS inua;" -c "CREATE DATABASE inua OWNER inua;"
+gunzip -c "$1" | docker compose exec -T db psql -U inua -d inua
+docker compose start backend
+echo "Restore finished."

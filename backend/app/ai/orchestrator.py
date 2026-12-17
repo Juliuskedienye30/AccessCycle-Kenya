@@ -26,9 +26,15 @@ def handle(u, t, history=None):
 def _rules(u, t, it):
     out = {"intent": it, "prefs": u.prefs}
     if it == "work":
-        r = search_jobs(u, "remote" if re.search(r"remote", t, re.I) else None)[:3]
-        out.update(jobs=r, message="No skills on your profile yet. Add your skills so I can rank jobs." if not u.skills else f"Best match: {r[0]['title']} ({r[0]['match']['score']}/{r[0]['match']['total']} skills).",
-                   next=r[0]["next_step"] if u.skills and r else {"type": "add_skills"})
+        jobs = search_jobs(u, "remote" if re.search(r"remote", t, re.I) else None)[:3]
+        if not jobs:                                   # a real launch starts with no listings: say so, and keep the person moving
+            out.update(jobs=[], message="There are no jobs listed yet. Employers are still joining. A good use of the time is to build a skill in Learn, so you are ready when jobs appear.", next={"type": "learn"})
+        elif not u.skills:
+            out.update(jobs=jobs, message="No skills on your profile yet. Add your skills so I can rank jobs.", next={"type": "add_skills"})
+        else:
+            best = jobs[0]
+            sample = " This is a sample listing, not a real vacancy." if best.get("sample") else ""
+            out.update(jobs=jobs, message=f"Best match: {best['title']} ({best['match']['score']}/{best['match']['total']} skills)." + sample, next=best["next_step"])
     elif it == "learn":
         c = Course.query.filter(Course.title.ilike("%marketing%")).first() if re.search(r"marketing", t, re.I) else Course.query.first()
         out.update(level="beginner" if re.search(r"know nothing|beginner", t, re.I) else "unspecified", course={"id": c.id, "title": c.title}, message=f"Start with {c.title}.", next={"type": "learn", "course_id": c.id})

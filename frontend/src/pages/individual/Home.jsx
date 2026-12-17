@@ -4,7 +4,6 @@ import { api } from '../../api/client.js';
 import { useMe } from '../../context/AuthContext.jsx';
 import useLoad from '../../hooks/useLoad.js';
 import { mic, speak } from '../../hooks/useSpeech.js';
-import Markdown from '../../components/Markdown.jsx';
 
 const ROUTES = { learn: '/app/learn', work: '/app/work', cv: '/app/cv', interview: '/app/interview', business: '/app/grow', add_skills: '/app/profile', prepare_cv: '/app/cv' };
 
@@ -13,13 +12,11 @@ export default function Home() {
   const { me } = useMe();
   const navigate = useNavigate();
   const [text, setText] = useState(() => {
-    try {
-      const goal = sessionStorage.getItem('inua_goal') || '';
+    try {                                    // a goal typed on the landing page is carried over once
+      const goal = sessionStorage.getItem('inua_goal');
       sessionStorage.removeItem('inua_goal');
-      return goal;
-    } catch {
-      return '';
-    }
+      return goal || '';
+    } catch { return ''; }
   });
   const [reply, setReply] = useState(null);
   const [error, setError] = useState('');
@@ -61,7 +58,7 @@ export default function Home() {
           {error && <p className="err" role="alert">{error}</p>}
           {reply && (
             <>
-              <Markdown source={reply.message} />
+              <p style={{ whiteSpace: 'pre-wrap' }}>{reply.message}</p>
               {reply.tools_used?.length > 0 && <p className="note">INUA used: {reply.tools_used.join(', ')}</p>}
               {reply.next && <button className="btn" onClick={() => goNext(reply.next)}>Do this next</button>}
             </>

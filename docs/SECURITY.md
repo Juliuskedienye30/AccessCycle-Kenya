@@ -20,6 +20,14 @@ Suspending a user revokes their sessions at once; employers see skills only and 
 - Rate limits are per process (see backend/app/ratelimit.py). Use Redis or a gateway for multiple workers or servers.
 - No email verification at signup, no two-factor authentication.
 - No independent penetration test or dependency audit has been done. Run `pip-audit` and `npm audit` in CI.
-- PostgreSQL and the Docker images were not run in the environment where this was built. Run `docker compose up --build` on a staging server first.
+- The Docker images and compose file were not run where this was built (no Docker there). The code, migrations and all tests were run on PostgreSQL 16, and the one-address setup through Caddy was run in a browser. The CI job `docker-smoke` builds the containers on its first run. Deploy to a staging server first.
 - Tokens are stored in localStorage; an XSS bug would expose them. The CSP and escaped rendering reduce the risk; moving to httpOnly cookies is a worthwhile next step.
 - No backups are configured. Schedule PostgreSQL backups and test a restore.
+
+## Production hygiene added in the final pass
+Dependencies are pinned to the tested versions. The database driver is chosen explicitly (a mismatch would have stopped the first start). Sample jobs are flagged, cannot be applied to and are off in production. The website and API share one address, so no cross-site settings can be misconfigured. `scripts/check_env.py` blocks placeholder secrets before deployment.
+
+## Dependency audit (run again before every release)
+- `pip-audit -r backend/requirements.txt`: no known vulnerabilities in the pinned versions.
+- `npm audit` (frontend): 0 vulnerabilities after upgrading React Router (open-redirect and slow-pattern advisories), Vite, Vitest and the React plugin. The site is built with Node 22.
+- A clean install of `requirements.txt` in a fresh environment works and the whole backend suite passes inside it, on SQLite and PostgreSQL. (An earlier pin of a Pillow version that does not exist on the public package index would have broken the Docker build; it was caught by this check.)

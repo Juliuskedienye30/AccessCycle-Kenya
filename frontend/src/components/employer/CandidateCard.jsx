@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { api } from '../../api/client.js';
 
 /** One applicant: skills and match only. A person chooses the status; declining always needs a reason. */
-export default function CandidateCard({ applicant, onChanged }) {
+export default function CandidateCard({ applicant, onChanged, headingLevel = 3 }) {
+  const Heading = `h${headingLevel}`;
   const [status, setStatus] = useState(applicant.status);
   const [note, setNote] = useState(applicant.note || '');
   const [message, setMessage] = useState('');
@@ -23,7 +24,7 @@ export default function CandidateCard({ applicant, onChanged }) {
 
   return (
     <article className="card">
-      <h3>{applicant.candidate} <span className="note">for {applicant.job}</span></h3>
+      <Heading>{applicant.candidate} <span className="note">for {applicant.job}</span></Heading>
       <p>Skill match: <b>{applicant.match}</b>{applicant.gap.length > 0 && <> · gap: {applicant.gap.join(', ')}</>}</p>
       <p>Skills: {applicant.skills.join(', ') || 'none listed'}</p>
       {applicant.contact && <p>Contact: <a href={`mailto:${applicant.contact}`}>{applicant.contact}</a></p>}

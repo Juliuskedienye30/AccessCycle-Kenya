@@ -34,14 +34,8 @@ export default function Learn() {
             <>
               <h2>{plan.course.title}</h2>
               <p>Level: <b>{plan.level}</b> <span className="note">(from {plan.level_source})</span></p>
-              <ol>{plan.steps.map((s) => <li key={plan.curriculum ? s.module_id : s.lesson_id}>{s.done ? '✓ ' : ''}{s.title}</li>)}</ol>
-              {plan.curriculum ? (
-                <Link className="btn" to={`/app/learn/course/${plan.course.id}`}>Open course and continue</Link>
-              ) : plan.next_lesson_id ? (
-                <Link className="btn" to={`/app/learn/${plan.course.id}/${plan.next_lesson_id}`}>Start next lesson</Link>
-              ) : (
-                <p className="ok">Course complete. Skills added: {plan.grants.join(', ')}.</p>
-              )}
+              <ol>{plan.steps.map((s) => <li key={s.lesson_id}>{s.done ? '✓ ' : ''}{s.title}</li>)}</ol>
+              {plan.next_lesson_id ? <Link className="btn" to={`/app/learn/${plan.course.id}/${plan.next_lesson_id}`}>Start next lesson</Link> : <p className="ok">Course complete. Skills added: {plan.grants.join(', ')}.</p>}
             </>
           )}
         </div>
@@ -52,9 +46,7 @@ export default function Learn() {
           <div className="card" key={c.id}>
             <h3>{c.title}</h3>
             <p><Link className="btn" to={`/app/learn/course/${c.id}`}>Full course: 12 modules, notes and exams</Link></p>
-            <p>Builds: {c.grants.join(', ')} · {c.lessons.length
-              ? `${c.lessons.filter((l) => l.done).length}/${c.lessons.length} lessons done`
-              : `${c.available_modules} of ${c.modules} modules ready`}</p>
+            <p>Builds: {c.grants.join(', ')} · {c.lessons.filter((l) => l.done).length}/{c.lessons.length} lessons done</p>
             <div className="row">{c.lessons.map((l) => <Link key={l.id} className={'btn' + (l.done ? ' o' : '')} to={`/app/learn/${c.id}/${l.id}`}>{l.done ? '✓ ' : ''}{l.title}</Link>)}</div>
           </div>
         ))}

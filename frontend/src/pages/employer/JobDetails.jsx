@@ -20,7 +20,7 @@ export default function JobDetails() {
     <State s={data} retry={retry}>
       {({ job, applicants }) => (
         <>
-          <Link to="/employer">← Jobs</Link>
+          <Link className="backlink" to="/employer">← Jobs</Link>
           <h1>{job.title}</h1>
           <p><span className="tag">{job.closed ? 'closed' : job.approved ? 'live' : 'waiting for approval'}</span> <span className="tag">{job.mode}</span></p>
           <div className="row">

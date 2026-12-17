@@ -20,13 +20,7 @@ class Job(db.Model):
     approved = db.Column(db.Boolean, default=False)
     closed = db.Column(db.Boolean, nullable=False, default=False, server_default=false())
     owner_id = db.Column(db.Integer, nullable=True)
-    source_type = db.Column(db.String(30), nullable=False, default="employer", server_default="employer")
-    source_name = db.Column(db.String(120))
-    external_id = db.Column(db.String(200))
-    source_url = db.Column(db.String(500))
-    accessibility_details = db.Column(db.Text)
-    accessibility_evidence = db.Column(db.Text)
-    accessibility_verified = db.Column(db.Boolean, nullable=False, default=False, server_default=false())
+    sample = db.Column(db.Boolean, nullable=False, default=False, server_default=false())   # sample listing for training/staging: never a real vacancy
 
 
 class Application(db.Model):
