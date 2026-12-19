@@ -7,6 +7,7 @@ import {
 import { api } from '../../api/client.js';
 import { SK } from '../../constants.js';
 import { useMe } from '../../context/AuthContext.jsx';
+import ProfilePhotoUpload from '../../components/ProfilePhotoUpload.jsx';
 import PreferencesForm from '../../components/PreferencesForm.jsx';
 import AccountSecurity from '../../components/AccountSecurity.jsx';
 
@@ -17,11 +18,6 @@ const SKILL_CATEGORIES = {
   Business: ['Online selling'],
   Freelancing: ['Freelancing'],
 };
-
-function initials(name) {
-  const parts = (name || '').trim().split(/\s+/).filter(Boolean);
-  return parts.length ? parts.slice(0, 2).map((part) => part[0].toUpperCase()).join('') : 'IN';
-}
 
 function accountType(role) {
   return ({ individual: 'Individual user', employer: 'Employer', admin: 'Administrator' })[role] || 'INUA account';
@@ -102,7 +98,7 @@ export default function Profile() {
 
       <section className="profile-overview profile-card" aria-label="Profile overview">
         <div className="profile-identity">
-          <div className="profile-avatar" aria-hidden="true">{initials(me.name)}</div>
+          <ProfilePhotoUpload name={me.name} image={me.profile_image} onUploaded={reload} />
           <div>
             <h2>{me.name || 'Your profile'}</h2>
             <span className="profile-role"><UserRound size={14} aria-hidden="true" />{accountType(me.role)}</span>

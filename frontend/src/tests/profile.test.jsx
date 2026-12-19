@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Ctx } from '../context/AuthContext.jsx';
 import AccountSecurity from '../components/AccountSecurity.jsx';
 import Companion from '../components/Companion.jsx';
+import AdminProfile from '../pages/admin/Profile.jsx';
 import Profile from '../pages/individual/Profile.jsx';
 import * as client from '../api/client.js';
 
@@ -58,6 +59,20 @@ describe('profile dashboard', () => {
     expect(reload).toHaveBeenCalled();
   }, 15000);
 
+  it('uploads and reloads a saved profile photo', async () => {
+    const apiForm = vi.spyOn(client, 'apiForm').mockResolvedValue({});
+    const reload = vi.fn().mockResolvedValue({});
+    renderProfile(makeMe(), reload);
+
+    fireEvent.change(screen.getByLabelText('Profile photo file'), {
+      target: { files: [new File(['photo'], 'profile.png', { type: 'image/png' })] },
+    });
+
+    await screen.findByText('Profile photo saved.');
+    expect(apiForm).toHaveBeenCalledWith('/api/profile/image', expect.any(FormData));
+    expect(reload).toHaveBeenCalled();
+  });
+
   it('filters and saves selected skills to the profile API', async () => {
     const api = vi.spyOn(client, 'api').mockResolvedValue({});
     const reload = vi.fn();
@@ -94,6 +109,34 @@ describe('profile dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /Open INUA companion/ }));
 
     await waitFor(() => expect(screen.getByRole('region', { name: 'INUA companion' })).toBeTruthy());
+  });
+});
+
+describe('administrator profile', () => {
+  it('lets an administrator save their name and upload a persistent profile photo', async () => {
+    const api = vi.spyOn(client, 'api').mockResolvedValue({});
+    const apiForm = vi.spyOn(client, 'apiForm').mockResolvedValue({});
+    const reload = vi.fn().mockResolvedValue({});
+    const me = makeMe({ name: 'Admin User', email: 'admin@example.org', role: 'admin' });
+    render(
+      <MemoryRouter>
+        <Ctx.Provider value={{ me, reload, logout: vi.fn() }}>
+          <AdminProfile />
+        </Ctx.Provider>
+      </MemoryRouter>,
+    );
+
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Admin Njeri' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    await screen.findByText('Profile information saved.');
+    expect(api).toHaveBeenCalledWith('/api/profile', { method: 'PUT', body: { name: 'Admin Njeri' } });
+
+    fireEvent.change(screen.getByLabelText('Profile photo file'), {
+      target: { files: [new File(['photo'], 'admin.png', { type: 'image/png' })] },
+    });
+    await screen.findByText('Profile photo saved.');
+    expect(apiForm).toHaveBeenCalledWith('/api/profile/image', expect.any(FormData));
+    expect(reload).toHaveBeenCalled();
   });
 });
 

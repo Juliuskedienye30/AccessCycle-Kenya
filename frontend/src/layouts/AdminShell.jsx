@@ -7,6 +7,7 @@ import Employers from '../pages/admin/Employers.jsx';
 import Jobs from '../pages/admin/Jobs.jsx';
 import Learning from '../pages/admin/Learning.jsx';
 import Reports from '../pages/admin/Reports.jsx';
+import Profile from '../pages/admin/Profile.jsx';
 
 const LINKS = [
   { to: '/admin', label: 'Overview', end: true },
@@ -15,6 +16,7 @@ const LINKS = [
   { to: '/admin/jobs', label: 'Jobs' },
   { to: '/admin/learning', label: 'Learning' },
   { to: '/admin/reports', label: 'Reports' },
+  { to: '/admin/profile', label: 'Profile' },
 ];
 
 export default function AdminShell() {
@@ -27,6 +29,7 @@ export default function AdminShell() {
         <Route path="jobs" element={<Jobs />} />
         <Route path="learning" element={<Learning />} />
         <Route path="reports" element={<Reports />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </Frame>

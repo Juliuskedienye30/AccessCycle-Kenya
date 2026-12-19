@@ -10,6 +10,7 @@ class User(db.Model):
     email = db.Column(db.String(200), unique=True, nullable=False)
     pw = db.Column(db.String(300), nullable=False)
     name = db.Column(db.String(120), default="")
+    profile_image = db.Column(db.Text)
     role = db.Column(db.String(20), default="individual")        # individual | employer | admin
     skills = db.Column(db.JSON, default=list)
     prefs = db.Column(db.JSON, default=dict)                      # accessibility / interaction preferences

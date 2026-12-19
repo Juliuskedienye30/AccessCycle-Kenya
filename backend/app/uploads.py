@@ -9,17 +9,17 @@ Image.MAX_IMAGE_PIXELS = MAX_PIXELS
 FORMATS = {"PNG": "image/png", "JPEG": "image/jpeg", "WEBP": "image/webp"}
 
 
-def sanitize_image(raw):
+def sanitize_image(raw, max_side=MAX_SIDE, quality=88):
     """Return (clean_bytes, mime) or None if the file is not a safe PNG/JPEG/WebP image."""
     try:
         img = Image.open(io.BytesIO(raw))
         if img.format not in FORMATS or img.width * img.height > MAX_PIXELS:
             return None
         img.load()
-        if max(img.size) > MAX_SIDE:
-            img.thumbnail((MAX_SIDE, MAX_SIDE))
+        if max(img.size) > max_side:
+            img.thumbnail((max_side, max_side))
         out = io.BytesIO()
-        img.convert("RGB").save(out, "JPEG", quality=88)
+        img.convert("RGB").save(out, "JPEG", quality=quality)
         return out.getvalue(), "image/jpeg"
     except Exception:
         return None

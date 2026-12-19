@@ -57,6 +57,34 @@ class T(unittest.TestCase):
         import io; h=s.reg(); s.assertEqual(s.c.post("/api/ai/image",headers=h).status_code,400)
         s.assertEqual(s.c.post("/api/ai/image",data={"image":(io.BytesIO(b"not an image"),"a.png")},headers=h).status_code,400)
         s.assertEqual(s.c.post("/api/ai/image",data={"image":(png(),"a.png")},headers=h).status_code,503)
+    def test_profile_images_persist_after_login_for_users_and_admins(s):
+        import io
+        accounts = []
+        for email in ("learner@x.org", "admin@x.org"):
+            headers = s.reg(email)
+            if email.startswith("admin"):
+                with s.app.app_context():
+                    user = User.query.filter_by(email=email).first()
+                    user.role = "admin"
+                    db.session.commit()
+            accounts.append((email, headers))
+
+        for email, headers in accounts:
+            uploaded = s.c.post("/api/profile/image", data={"image": (png(), "profile.png")}, headers=headers)
+            s.assertEqual(uploaded.status_code, 200)
+            s.assertTrue(uploaded.json["profile_image"].startswith("data:image/jpeg;base64,"))
+
+            login = s.c.post("/api/auth/login", json={"email": email, "password": "password123"})
+            signed_in = {"Authorization": "Bearer " + login.json["token"]}
+            profile = s.c.get("/api/profile", headers=signed_in).json
+            s.assertEqual(profile["profile_image"], uploaded.json["profile_image"])
+
+        invalid = s.c.post(
+            "/api/profile/image",
+            data={"image": (io.BytesIO(b"invalid image"), "profile.png")},
+            headers=accounts[0][1],
+        )
+        s.assertEqual(invalid.status_code, 400)
     def test_employer_sees_no_prefs(s):
         e=s.reg("e@x.org","employer"); i=s.reg("i@x.org"); r=s.c.post("/api/employer/jobs",json={"title":"Test job","skills":["Data entry"]},headers=e).json
         with s.app.app_context():
